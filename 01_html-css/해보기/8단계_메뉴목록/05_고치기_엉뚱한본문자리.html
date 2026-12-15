@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>엉뚱한 본문 자리</title>
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .head { background-color: #16324f; color: white; }
+        .side { background-color: #e6f4f6; }
+        .main { background-color: #fff3cd; }
+        .foot { background-color: #dddddd; }
+
+        .page {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            grid-template-areas:
+                "head head"
+                "side main"
+                "foot foot";
+        }
+
+        .head { grid-area: head; }
+        .side { grid-area: side; }
+        .main { grid-area: mian; }
+        .foot { grid-area: foot; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="head">머리글</header>
+    <nav class="side">옆 메뉴</nav>
+    <main class="main">본문</main>
+    <footer class="foot">바닥글</footer>
+</div>
+</body>
+</html>

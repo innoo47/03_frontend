@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 우선 머리글</title>
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .site-header {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            color: white;
+            background-color: #16324f;
+            /* 1. .site-header 기본 규칙에 flex-direction: column을 더한다. */
+        }
+
+        .site-header a {
+            color: white;
+        }
+
+        /* 2. 기본 규칙 뒤에, 폭이 768px 이상이면 flex-direction이 row가 되는 min-width 미디어 쿼리를 쓴다. */
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <h1>ohgiraffers 레스토랑</h1>
+    <a href="#">메뉴</a>
+    <a href="#">주문하기</a>
+</header>
+</body>
+</html>

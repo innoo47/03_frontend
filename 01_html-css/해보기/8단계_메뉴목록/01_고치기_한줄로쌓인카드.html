@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한 줄로 쌓인 카드</title>
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .card {
+            padding: 12px;
+            border: 1px solid #dddddd;
+        }
+
+        .list {
+            display: grid;
+        }
+
+        .card {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    </style>
+</head>
+<body>
+<div class="list">
+    <div class="card">김치찌개</div>
+    <div class="card">된장찌개</div>
+    <div class="card">비빔밥</div>
+    <div class="card">냉면</div>
+    <div class="card">불고기</div>
+    <div class="card">잡채</div>
+</div>
+</body>
+</html>

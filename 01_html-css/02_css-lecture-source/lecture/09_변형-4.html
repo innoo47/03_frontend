@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변형4</title>
+    <style>
+        .box {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            margin: 30px;
+            line-height: 80px;
+            text-align: center;
+            background: lightblue;
+        }
+        .move {
+            transform: translate(10px, 20px);
+        }
+        .size {
+            transform: scale(1.3);
+        }
+        .turn {
+            transform: rotate(30deg);
+        }
+        .skew {
+            transform: skewX(20deg);
+        }
+    </style>
+</head>
+<body>
+<div class="box">원래</div>
+<div class="box move">이동</div>
+<div class="box size">확대</div>
+<div class="box turn">회전</div>
+<div class="box skew">기울임</div>
+</body>
+</html>

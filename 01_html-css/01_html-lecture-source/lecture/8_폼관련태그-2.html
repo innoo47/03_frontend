@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폼 전송 확인</title>
+</head>
+<body>
+<h1>폼 전송 확인</h1>
+<!-- action을 쓰지 않으면 지금 열린 문서로 보낸다. -->
+<form method="get">
+    <label for="keyword">검색어</label>
+    <input id="keyword" type="text" name="keyword" required minlength="2">
+    <label for="count">개수</label>
+    <input id="count" type="number" name="count" min="1" max="10" value="5">
+    <!-- name이 없으면 값이 전송되지 않는다. -->
+    <label for="memo">메모</label>
+    <input id="memo" type="text">
+    <button type="submit">검색</button>
+</form>
+</body>
+</html>

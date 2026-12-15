@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반응형2</title>
+    <style>
+        /* 기본: 좁은 화면 */
+        .box {
+            padding: 20px;
+            background: lightpink;
+        }
+        /* 화면 폭이 768px 이상일 때 */
+        @media (min-width: 768px) {
+            .box {
+                background: lightgreen;
+            }
+        }
+        /* 화면 폭이 1200px 이상일 때 */
+        @media (min-width: 1200px) {
+            .box {
+                background: lightblue;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="box">창의 폭을 바꾸면 배경색이 달라진다.</div>
+</body>
+</html>
