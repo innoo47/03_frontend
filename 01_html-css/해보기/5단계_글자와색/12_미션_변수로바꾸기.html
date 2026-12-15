@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변수로 바꾸기</title>
+    <style>
+        /* 1. :root 규칙에 변수 --main-color를 만들고 값을 #16324f로 한다. */
+
+        /* 2. h2의 color, .box의 border-color, .button의 background-color를 모두 var(--main-color)로 바꾼다. */
+
+        h2 {
+            color: #16324f;
+        }
+
+        .box {
+            border: 2px solid;
+            border-color: #16324f;
+            padding: 12px;
+        }
+
+        .button {
+            color: white;
+            background-color: #16324f;
+        }
+    </style>
+</head>
+<body>
+<h2>이번 주 행사</h2>
+<div class="box">모든 메뉴 10% 할인</div>
+<p><a class="button" href="#">주문하러 가기</a></p>
+</body>
+</html>

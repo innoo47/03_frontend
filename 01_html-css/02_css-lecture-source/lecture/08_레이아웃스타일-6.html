@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레이아웃스타일6</title>
+    <style>
+        .photo {
+            float: left; /* 왼쪽에 놓고 글이 옆으로 흐르게 한다. */
+            width: 80px;
+            height: 80px;
+            margin-right: 10px;
+            background: lightblue;
+        }
+        .next {
+            clear: both; /* 위 요소의 float 영향을 받지 않는다. */
+            background: lightyellow;
+        }
+    </style>
+</head>
+<body>
+<div class="photo">사진</div>
+<p>사진 옆으로 흐르는 글이다.</p>
+<p class="next">사진 아래에서 시작하는 글이다.</p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우선순위와 상속</title>
+    <style>
+        /* 상속: color는 자식에게 전해지고 border는 전해지지 않는다. */
+        .parent {
+            color: blue;
+            border: 2px solid black;
+        }
+        /* 우선순위가 같으면 나중에 적은 규칙을 적용한다. */
+        .same { color: red; }
+        .same { color: green; }
+        /* 클래스 두 개가 클래스 한 개보다 우선한다. */
+        .card .title { color: purple; }
+        .title { color: orange; }
+    </style>
+</head>
+<body>
+<div class="parent">
+    부모의 글자
+    <p>자식의 글자</p>
+</div>
+<p class="same">나중에 적은 초록색</p>
+<div class="card">
+    <p class="title">더 구체적인 보라색</p>
+</div>
+</body>
+</html>

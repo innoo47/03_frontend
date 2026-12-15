@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그리드1</title>
+    <style>
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .flex div {
+            flex: 1 1 150px; /* 남은 공간을 줄마다 따로 나눈다. */
+            padding: 10px;
+            background: lightpink;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; /* 모든 행이 같은 열을 쓴다. */
+            gap: 10px;
+        }
+        .grid div {
+            padding: 10px;
+            background: lightblue;
+        }
+    </style>
+</head>
+<body>
+<h3>flex로 여러 줄 배치하기</h3>
+<div class="flex">
+    <div>메뉴 1</div>
+    <div>메뉴 2</div>
+    <div>메뉴 3</div>
+    <div>메뉴 4</div>
+    <div>메뉴 5</div>
+</div>
+<h3>grid로 여러 줄 배치하기</h3>
+<div class="grid">
+    <div>메뉴 1</div>
+    <div>메뉴 2</div>
+    <div>메뉴 3</div>
+    <div>메뉴 4</div>
+    <div>메뉴 5</div>
+</div>
+</body>
+</html>

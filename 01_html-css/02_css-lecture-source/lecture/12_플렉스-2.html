@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플렉스2</title>
+    <style>
+        .container {
+            display: flex;
+            height: 100px;
+            margin-bottom: 10px;
+            border: 2px solid black;
+        }
+        .container div {
+            padding: 10px;
+            background: lightblue;
+            border: 1px solid blue;
+        }
+        /* justify-content: 주축 방향 정렬 */
+        .start { justify-content: flex-start; }
+        .center { justify-content: center; }
+        .between { justify-content: space-between; }
+        /* align-items: 교차축 방향 정렬 */
+        .middle { align-items: center; }
+        .bottom { align-items: flex-end; }
+        /* flex-direction: 주축의 방향을 바꾼다. */
+        .column {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+<h3>justify-content: flex-start</h3>
+<div class="container start"><div>1</div><div>2</div><div>3</div></div>
+<h3>justify-content: center</h3>
+<div class="container center"><div>1</div><div>2</div><div>3</div></div>
+<h3>justify-content: space-between / align-items: center</h3>
+<div class="container between middle"><div>1</div><div>2</div><div>3</div></div>
+<h3>align-items: flex-end</h3>
+<div class="container bottom"><div>1</div><div>2</div><div>3</div></div>
+<h3>flex-direction: column</h3>
+<div class="container column"><div>1</div><div>2</div></div>
+</body>
+</html>

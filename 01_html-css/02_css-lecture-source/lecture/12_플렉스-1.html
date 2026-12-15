@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플렉스1</title>
+    <style>
+        .float-box {
+            border: 3px solid red;
+        }
+        .float-box div {
+            float: left; /* 자식을 왼쪽으로 붙여 가로로 놓는다. */
+            width: 100px;
+            padding: 10px;
+            background: lightpink;
+        }
+        .clear {
+            clear: both; /* 다음 요소가 float의 영향을 받지 않게 한다. */
+        }
+        .flex-box {
+            display: flex; /* 부모에 한 번만 적는다. */
+            border: 3px solid blue;
+        }
+        .flex-box div {
+            width: 100px;
+            padding: 10px;
+            background: lightblue;
+        }
+    </style>
+</head>
+<body>
+<h3>float로 가로 배치하기</h3>
+<div class="float-box">
+    <div>메뉴 1</div>
+    <div>메뉴 2</div>
+    <div>메뉴 3</div>
+</div>
+<h3 class="clear">flex로 가로 배치하기</h3>
+<div class="flex-box">
+    <div>메뉴 1</div>
+    <div>메뉴 2</div>
+    <div>메뉴 3</div>
+</div>
+</body>
+</html>

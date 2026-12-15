@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>말줄임과 스크롤</title>
+    <style>
+        .card {
+            width: 200px;
+            padding: 12px;
+            border: 1px solid #dddddd;
+        }
+
+        .notice {
+            height: 80px;
+            margin-top: 16px;
+            padding: 8px;
+            border: 1px solid #0e8a9a;
+        }
+
+        /* 1. .title이 한 줄로만 보이게 한다. */
+
+        /* 2. .title에서 넘친 부분을 감추고 끝을 …로 줄인다. */
+
+        /* 3. .notice는 높이 80px을 그대로 두고, 글이 넘칠 때만 스크롤 막대를 보여 준다. */
+    </style>
+</head>
+<body>
+<div class="card">
+    <h3 class="title">제주 흑돼지 김치찌개와 계란말이 정식</h3>
+    <p>12,000원</p>
+</div>
+<div class="notice">
+    <p>다음 달부터 평일 영업시간이 오전 10시로 바뀐다.</p>
+    <p>주말 영업시간은 그대로이다.</p>
+    <p>공휴일에는 오후 3시까지만 문을 연다.</p>
+</div>
+<p>공지 상자 아래 문단이다.</p>
+</body>
+</html>

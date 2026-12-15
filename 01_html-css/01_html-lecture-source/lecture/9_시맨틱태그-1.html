@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시맨틱 태그</title>
+</head>
+<body>
+<!-- 이전 방식: 이름만 보고 역할을 짐작해야 한다. -->
+<div id="header-old">한국 위인 소개</div>
+<div id="menu-old">소개 | 인물</div>
+<hr>
+<!-- 시맨틱 태그: 태그 이름이 역할을 알려 준다. -->
+<header>
+    <h1>한국 위인 소개</h1>
+    <nav>
+        <a href="#people">인물</a>
+        <a href="#contact">문의</a>
+    </nav>
+</header>
+<main>
+    <section id="people">
+        <h2>인물</h2>
+        <article>
+            <h3>신사임당</h3>
+            <p>조선 시대의 화가이다.</p>
+        </article>
+        <article>
+            <h3>강감찬</h3>
+            <p>고려 시대의 장군이다.</p>
+        </article>
+    </section>
+    <aside>
+        <h2>함께 보기</h2>
+        <p>홍길동전</p>
+    </aside>
+</main>
+<footer id="contact">
+    <p>문의: 02-000-0000</p>
+</footer>
+</body>
+</html>

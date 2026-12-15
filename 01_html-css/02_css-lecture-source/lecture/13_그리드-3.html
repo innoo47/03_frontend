@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그리드3</title>
+    <style>
+        .page {
+            display: grid;
+            grid-template-areas:
+                "title title"
+                "photo text";
+            grid-template-columns: 120px 1fr;
+            gap: 10px;
+        }
+        .title {
+            grid-area: title;
+            background: lightpink;
+        }
+        .photo {
+            grid-area: photo;
+            height: 100px;
+            background: lightblue;
+        }
+        .text {
+            grid-area: text;
+            background: lightyellow;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="title">제목</div>
+    <div class="photo">사진</div>
+    <div class="text">설명</div>
+</div>
+</body>
+</html>
