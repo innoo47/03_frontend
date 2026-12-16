@@ -6,7 +6,7 @@
     <title>회원가입</title>
 </head>
 <body>
-<form action-"#" method="post">
+<form action="#" method="post">
     <h1>회원가입</h1>
     <fieldset>
         <legend>필수 입력 사항</legend>
@@ -42,20 +42,21 @@
             type="date"
             id="birth"
             name="birth"
-            placeholder="연도-월-일"
             >
         <br>
-        <label for="hobby">취미</label>
-        <input 
+        <span>취미</span>
+        <input
             type="checkbox"
             id="reading"
             name="hobby"
+            value="reading"
             >
         <label for="reading">독서</label>
         <input
             type="checkbox"
             id="music"
-            name="hobby">
+            name="hobby"
+            value="music">
         <label for="music">음악</label>
     </fieldset>
     <button type="submit">가입</button>
