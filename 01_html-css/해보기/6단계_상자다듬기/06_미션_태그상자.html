@@ -6,13 +6,21 @@
     <title>태그 상자</title>
     <style>
         .tag {
+            display: inline-block;
+            width: 80px;
+            height: 32px;
+            text-align: center;
             color: white;
-            background-color: #0e8a9a;
+            background-color: hsl(187, 83%, 33%);
             text-decoration: none;
         }
 
-        /* 1. .tag가 한 줄에 이어지면서 폭과 높이를 가질 수 있게 display를 정한다. */
+        .hidden {
+            display: none;
+        }
 
+        /* 1. .tag가 한 줄에 이어지면서 폭과 높이를 가질 수 있게 display를 정한다. */
+        
         /* 2. .tag의 폭을 80px, 높이를 32px로 한다. */
 
         /* 3. .tag의 글자를 가운데 정렬한다. */

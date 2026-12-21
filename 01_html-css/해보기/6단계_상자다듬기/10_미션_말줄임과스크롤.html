@@ -6,7 +6,7 @@
     <title>말줄임과 스크롤</title>
     <style>
         .card {
-            width: 200px;
+            width: 297px;
             padding: 12px;
             border: 1px solid #dddddd;
         }
@@ -16,9 +16,15 @@
             margin-top: 16px;
             padding: 8px;
             border: 1px solid #0e8a9a;
+            overflow: scroll;
         }
 
         /* 1. .title이 한 줄로만 보이게 한다. */
+        .title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
         /* 2. .title에서 넘친 부분을 감추고 끝을 …로 줄인다. */
 

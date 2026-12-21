@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript 와 프론트엔드</title>
+    <style>
+        :root {
+            --navy: #262626;
+            --teal: #ff6000;
+            --teal-soft: #fff1e8;
+            --rose: #737373;
+            --rose-soft: #f5f5f5;
+            --ink: #262626;
+            --mute: #737373;
+            --line: #e5e5e5;
+            --bg: #fafafa;
+        }
+
+        @page {
+            size: 1280px 720px;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+            color: var(--ink);
+        }
+
+        body {
+            counter-reset: slide;
+        }
+
+        .slide {
+            counter-increment: slide;
+            width: 1280px;
+            height: 720px;
+            padding: 64px 80px;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            background: #fff;
+        }
+
+        .slide::after {
+            content: counter(slide);
+            position: absolute;
+            right: 40px;
+            bottom: 28px;
+            font-size: 16px;
+            color: var(--mute);
+        }
+
+        .kicker {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--teal);
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            font-size: 52px;
+            line-height: 1.25;
+            margin: 0 0 28px;
+            color: var(--navy);
+        }
+
+        h2 {
+            font-size: 40px;
+            line-height: 1.3;
+            margin: 0 0 32px;
+            color: var(--navy);
+        }
+
+        p,
+        li {
+            font-size: 26px;
+            line-height: 1.6;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 1.2em;
+        }
+
+        li + li {
+            margin-top: 10px;
+        }
+
+        b {
+            color: var(--navy);
+        }
+
+        code {
+            font-family: Menlo, monospace;
+            font-size: 0.9em;
+            background: var(--bg);
+            padding: 2px 8px;
+            border-radius: 6px;
+            color: #c24a00;
+            white-space: nowrap;
+        }
+
+        .note {
+            font-size: 22px;
+            color: var(--mute);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 24px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--line);
+            padding: 14px 18px;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        th {
+            background: var(--bg);
+            color: var(--navy);
+        }
+
+        td.hl,
+        th.hl {
+            background: var(--teal-soft);
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* 표지 */
+        .cover {
+            background: var(--navy);
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .cover h1 {
+            color: #fff;
+            font-size: 56px;
+        }
+
+        .cover p {
+            color: #d4d4d4;
+        }
+
+        .cover img {
+            width: 100%;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        /* 큰 질문 */
+        .question {
+            display: grid;
+            place-content: center;
+            text-align: center;
+            background: var(--teal);
+        }
+
+        .question .q {
+            font-size: 30px;
+            color: #ffe0cc;
+            margin: 0 0 16px;
+        }
+
+        .question h2 {
+            color: #fff;
+            font-size: 60px;
+            margin: 0;
+        }
+
+        /* 흐름 그림 */
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .box {
+            border: 2px solid var(--navy);
+            border-radius: 14px;
+            padding: 18px 20px;
+            font-size: 23px;
+            line-height: 1.4;
+            text-align: center;
+            background: #fff;
+            flex: 1;
+        }
+
+        .box small {
+            display: block;
+            font-size: 18px;
+            color: var(--mute);
+            margin-top: 6px;
+        }
+
+        .box.teal {
+            border-color: var(--teal);
+            background: var(--teal-soft);
+        }
+
+        .box.rose {
+            border-color: var(--rose);
+            background: var(--rose-soft);
+        }
+
+        .arrow {
+            font-size: 30px;
+            color: var(--mute);
+            flex: none;
+        }
+
+        /* 두 방식 비교 */
+        .lane h3 {
+            font-size: 28px;
+            margin: 0 0 6px;
+        }
+
+        .lane .sub {
+            font-size: 20px;
+            color: var(--mute);
+            margin: 0 0 18px;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            gap: 12px;
+            align-items: start;
+            font-size: 22px;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .step i {
+            font-style: normal;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .lane.full i {
+            background: var(--rose);
+        }
+
+        .lane.data i {
+            background: var(--teal);
+        }
+
+        .mini {
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+
+        .mini .bar {
+            height: 22px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mini .row {
+            height: 26px;
+            margin: 8px 12px;
+            border-radius: 6px;
+            background: #eef1f4;
+        }
+
+        .mini .row.on {
+            background: var(--teal);
+        }
+
+        .mini.all .row {
+            background: var(--rose-soft);
+            outline: 2px dashed var(--rose);
+        }
+
+        .size {
+            margin-top: 14px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .lane.full .size {
+            color: var(--rose);
+        }
+
+        .lane.data .size {
+            color: var(--teal);
+        }
+
+        /* 계단 */
+        .stairs {
+            display: grid;
+            gap: 14px;
+        }
+
+        .stair {
+            display: grid;
+            grid-template-columns: 64px 300px 1fr;
+            align-items: center;
+            gap: 20px;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 22px;
+            font-size: 23px;
+        }
+
+        .stair .n {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--teal);
+        }
+
+        .stair b {
+            font-size: 26px;
+        }
+
+        pre {
+            margin: 0;
+            background: #262626;
+            color: #e6edf3;
+            border-radius: 14px;
+            padding: 22px 26px;
+            font-family: Menlo, monospace;
+            font-size: 21px;
+            line-height: 1.55;
+        }
+
+        pre .c {
+            color: #a3a3a3;
+        }
+
+        .steps6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .steps6 div {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            font-size: 21px;
+            line-height: 1.45;
+        }
+
+        .steps6 b {
+            display: block;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .chapters {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 40px;
+            font-size: 24px;
+        }
+
+        .chapters div {
+            padding: 10px 16px;
+            border-radius: 10px;
+            color: var(--mute);
+            background: var(--bg);
+        }
+
+        .chapters div.today {
+            color: #fff;
+            background: var(--teal);
+            font-weight: 700;
+        }
+
+        .photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .credit {
+            font-size: 13px;
+            color: var(--mute);
+            margin: 6px 0 0;
+        }
+
+        .stair .eg {
+            grid-column: 2 / 4;
+            font-size: 19px;
+            color: var(--mute);
+            margin-top: -6px;
+        }
+
+        .review {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .review div {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 22px;
+        }
+
+        .review h3 {
+            margin: 0 0 8px;
+            font-size: 24px;
+            color: var(--navy);
+        }
+
+        .review h3 span {
+            color: var(--teal);
+            margin-right: 8px;
+        }
+
+        .review p {
+            margin: 0;
+            font-size: 19px;
+            line-height: 1.55;
+        }
+
+        .review p + p {
+            margin-top: 6px;
+            color: var(--mute);
+        }
+        /* JS 덱 추가 */
+        body { word-break: keep-all; }
+        .eras-bar { display:flex; align-items:center; gap:14px; margin-top:26px; font-size:22px; font-weight:700; color:var(--mute); }
+        .eras-bar i { flex:1; height:6px; border-radius:3px; background:linear-gradient(90deg,var(--line),var(--teal)); }
+        .eras-bar b { color:var(--teal); }
+        .logos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 34px;
+        }
+        .logos img {
+            width: 100%;
+            height: 84px;
+            object-fit: contain;
+        }
+        .js-badge {
+            width: 84px;
+            height: 84px;
+            background: #111;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+        }
+        .js-badge img {
+            width: 84px;
+            height: 84px;
+        }
+        .logo-row {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .logo-row img {
+            height: 56px;
+        }
+        .logo-row span {
+            font-size: 20px;
+            color: var(--mute);
+            display: block;
+            text-align: center;
+            margin-top: 6px;
+        }
+        td img.ic {
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+        .big {
+            font-size: 40px;
+            line-height: 1.45;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .big em {
+            font-style: normal;
+            color: var(--teal);
+        }
+        .eras {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            position: relative;
+            margin-top: 8px;
+        }
+        .era {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 22px 20px 24px;
+            min-height: 340px;
+            background: #fff;
+        }
+        .era.now {
+            border-color: var(--teal);
+            background: var(--teal-soft);
+        }
+        .era .y {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--teal);
+        }
+        .era b {
+            display: block;
+            font-size: 27px;
+            margin: 6px 0 10px;
+            line-height: 1.35;
+        }
+        .era p {
+            font-size: 20px;
+            line-height: 1.5;
+            margin: 0;
+            color: var(--ink);
+        }
+        .era p + p {
+            margin-top: 8px;
+            color: var(--mute);
+        }
+        .timeline {
+            display: grid;
+            gap: 14px;
+        }
+        .tl {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 22px;
+            align-items: baseline;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+        }
+        .tl .y {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--teal);
+        }
+        .tl p {
+            margin: 0;
+            font-size: 24px;
+            line-height: 1.5;
+        }
+        .tl small {
+            display: block;
+            font-size: 19px;
+            color: var(--mute);
+        }
+        .formula {
+            font-size: 64px;
+            font-weight: 800;
+            text-align: center;
+            color: var(--navy);
+            margin: 10px 0 6px;
+            letter-spacing: -1px;
+        }
+        .formula em {
+            font-style: normal;
+            color: var(--teal);
+        }
+        .ladder {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            align-items: stretch;
+        }
+        .ladder div {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 24px 20px;
+            min-height: 170px;
+            font-size: 22px;
+            line-height: 1.45;
+            color: var(--mute);
+        }
+        .ladder div b {
+            display: block;
+            font-size: 28px;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .ladder div .n {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--teal);
+        }
+        .ladder div.on {
+            border-color: var(--teal);
+            background: var(--teal-soft);
+        }
+        .head-logo {
+            position: absolute;
+            right: 80px;
+            top: 56px;
+            height: 72px;
+        }
+        .recap {
+            display: grid;
+            gap: 18px;
+        }
+        .recap div {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+            align-items: center;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 20px 26px;
+        }
+        .recap b {
+            font-size: 27px;
+        }
+        .recap span {
+            font-size: 25px;
+        }
+        pre .k { color: #ff9e64; }
+        pre .s { color: #9ece6a; }
+    </style>
+</head>
+<body>
+
+    <!-- 1 표지 -->
+    <section class="slide cover">
+        <div>
+            <p class="kicker" style="color:#ff6000">멋쟁이사자처럼 KDT 백엔드 Java 28기</p>
+            <h1>JavaScript 와<br>프론트엔드</h1>
+            <p>왜 생겼고 어디로 왔나</p>
+        </div>
+        <div class="logos">
+            <img src="../img/logos/html5.svg" alt="HTML5">
+            <img src="../img/logos/css.svg" alt="CSS">
+            <div class="js-badge"><img src="../img/logos/javascript.svg" alt="JavaScript"></div>
+            <img src="../img/logos/jquery.svg" alt="jQuery">
+            <img src="../img/logos/react.svg" alt="React">
+            <img src="../img/logos/nodedotjs.svg" alt="Node.js">
+        </div>
+    </section>
+
+    <!-- 2 오늘 보는 것 -->
+    <section class="slide">
+        <p class="kicker">HTML 이 내용, CSS 가 모습이라면 JavaScript 는 움직임과 판단</p>
+        <h2>다음 주부터 배울 것들이 <b>왜 지금 모양</b>이 되었을까</h2>
+        <table>
+            <tr><th>오늘 보는 것</th><th>한 줄</th></tr>
+            <tr><td>JavaScript 는 왜 쓰나</td><td>브라우저가 직접 실행하는 <b>유일한</b> 언어</td></tr>
+            <tr><td>프론트엔드는 왜 생겼나</td><td>웹이 “문서”에서 “프로그램”이 되면서</td></tr>
+            <tr><td>React 는 왜 나왔나</td><td>화면이 복잡해지자 “상태가 바뀌면 화면이 따라오게”</td></tr>
+        </table>
+    </section>
+
+    <!-- 3 세 언어의 역할 -->
+    <section class="slide">
+        <p class="kicker">JavaScript 는 무엇일까</p>
+        <h2>HTML · CSS 는 선언, JavaScript 는 <b>프로그램</b></h2>
+        <table>
+            <tr><th></th><th>HTML</th><th>CSS</th><th class="hl">JavaScript</th></tr>
+            <tr><td>맡는 일</td><td>내용의 뜻</td><td>보이는 모습</td><td class="hl">반응 · 판단 · 데이터 주고받기</td></tr>
+            <tr><td>성격</td><td>문서 (꼬리표)</td><td>규칙 목록</td><td class="hl">순서대로 실행되는 프로그램</td></tr>
+            <tr><td>예</td><td>버튼이 있다</td><td>버튼은 초록색</td><td class="hl">누르면 장바구니에 담고 숫자를 1 올린다</td></tr>
+        </table>
+        <p class="note" style="margin-top:26px">HTML · CSS 는 “무엇이 어떻게 보일지”, JavaScript 는 “눌리면 무엇을 할지”를 적는다.</p>
+    </section>
+
+    <!-- 4 왜 하필 JS -->
+    <section class="slide">
+        <p class="kicker">왜 하필 JavaScript 일까</p>
+        <h2>고를 수 있어서가 아니라 <b>그 자리에 있는 언어</b>라서</h2>
+        <p class="big">브라우저가 기본으로 실행하는 언어는<br><em>JavaScript 뿐</em>이다.</p>
+        <div class="logo-row" style="margin:30px 0 26px">
+            <div><img src="../img/logos/googlechrome.svg" alt=""><span>Chrome</span></div>
+            <div><img src="../img/logos/safari.svg" alt=""><span>Safari</span></div>
+            <div><img src="../img/logos/firefoxbrowser.svg" alt=""><span>Firefox</span></div>
+            <p style="margin:0 0 0 20px">어디서나 <b>설치 없이</b> 돈다</p>
+        </div>
+        <p class="note">다른 언어를 브라우저에서 돌리는 WebAssembly 도 있지만, 화면(DOM)을 다루는 일은 여전히 JavaScript 를 거친다.</p>
+    </section>
+
+    <!-- 5 어디서 쓸까 -->
+    <section class="slide">
+        <p class="kicker">어디서 쓸까 — 지금은 브라우저 밖에서도</p>
+        <h2>한 언어로 화면부터 서버까지</h2>
+        <table>
+            <tr><th>어디서</th><th>무엇으로</th><th>예</th></tr>
+            <tr><td>브라우저</td><td>그대로</td><td>거의 모든 웹사이트 · 웹 앱</td></tr>
+            <tr><td>서버</td><td><img class="ic" src="../img/logos/nodedotjs.svg" alt="">Node.js (2009)</td><td>API 서버 · 1월에 배울 SSR</td></tr>
+            <tr><td>데스크톱 앱</td><td><img class="ic" src="../img/logos/electron.svg" alt="">Electron</td><td>VS Code · Slack · Discord</td></tr>
+            <tr><td>모바일 앱</td><td><img class="ic" src="../img/logos/react.svg" alt="">React Native</td><td>한 코드로 iOS · Android</td></tr>
+            <tr><td>개발 도구</td><td><img class="ic" src="../img/logos/npm.svg" alt="">npm 생태계</td><td>빌드 · 테스트 · 코드 정리 도구 대부분</td></tr>
+        </table>
+    </section>
+
+    <!-- 6 질문 -->
+    <section class="slide question">
+        <p class="q">Q.</p>
+        <h2>Java 와 JavaScript 는<br>무슨 사이일까?</h2>
+    </section>
+
+    <!-- 7 답 -->
+    <section class="slide">
+        <p class="kicker">A. 이름만 닮은 남남 — 1995 년, 한창 뜨던 Java 의 이름을 홍보용으로 빌렸다 (Mocha → LiveScript → JavaScript)</p>
+        <h2>여러분이 배운 Java 와 비교하면</h2>
+        <table>
+            <tr><th></th><th>Java</th><th class="hl">JavaScript</th></tr>
+            <tr><td>타입</td><td>미리 정한다 <code>int x</code></td><td class="hl">실행 중에 정해진다 <code>let x</code></td></tr>
+            <tr><td>실행</td><td>컴파일 → <code>.class</code> → JVM</td><td class="hl">브라우저 · Node.js 가 소스를 바로 실행 (속에서 JIT)</td></tr>
+            <tr><td>스레드</td><td>여러 개가 동시에</td><td class="hl"><b>하나</b> + 이벤트 루프</td></tr>
+            <tr><td>객체</td><td>클래스에서 만든다</td><td class="hl">클래스 없이도 <code>{ }</code> 로 바로 (class 는 2015 년 추가)</td></tr>
+            <tr><td>함수</td><td>메서드는 클래스 안에</td><td class="hl">함수 자체를 값처럼 넘긴다</td></tr>
+        </table>
+    </section>
+
+    <!-- 8 프론트엔드는 왜 -->
+    <section class="slide">
+        <p class="kicker">프론트엔드는 왜 생겼을까</p>
+        <h2>2000 년대 초까지는 “프론트엔드 개발자”가 <b>없었다</b></h2>
+        <p class="big" style="margin-top:40px">이유는 하나 —<br>그때의 웹은 프로그램이 아니라 <em>문서</em>였다.</p>
+    </section>
+
+    <!-- 9 흐름 한눈에 -->
+    <section class="slide">
+        <p class="kicker">흐름 한눈에</p>
+        <h2>문서 → 프로그램</h2>
+        <div class="eras">
+            <div class="era"><span class="y">1991 ~ 1995</span><b>연결된 문서</b><p>글과 링크 · HTML 만 · Mosaic · Netscape</p><p>문서를 쓰는 사람</p></div>
+            <div class="era"><span class="y">1995 ~ 2004</span><b>문서 + 작은 효과</b><p>JavaScript 탄생(1995) · CSS(1996) · IE 와 Netscape 의 브라우저 전쟁</p><p>화면은 디자이너 · 퍼블리셔, 일은 서버 개발자</p></div>
+            <div class="era"><span class="y">2005 ~ 2010</span><b>일부만 갱신</b><p>Ajax · jQuery(2006) · Chrome 과 V8(2008)</p><p>화면에 로직이 생기기 시작</p></div>
+            <div class="era now"><span class="y">2010 ~ 2015</span><b>브라우저 안의 프로그램</b><p>스마트폰 · HTML5 · Node.js · Angular · React(2013)</p><p><b style="display:inline;font-size:20px;color:var(--teal)">프론트엔드 개발자</b> 가 직무로</p></div>
+            <div class="era"><span class="y">2015 ~ 지금</span><b>앱 수준의 웹</b><p>매년 새 문법 · TypeScript · Next.js</p><p>프론트 · 백엔드 분업이 기본</p></div>
+        </div>
+        <div class="eras-bar">문서<i></i><b>프로그램</b></div>
+    </section>
+
+    <!-- 10 역할 -->
+    <section class="slide">
+        <p class="kicker">여러 갈래에서 보기 1 — 역할: 화면을 누가 만드나</p>
+        <div class="cols" style="gap:56px">
+            <div class="lane full">
+                <h3 style="color:var(--rose)">옛날 — 서버가 HTML 을 다 만든다</h3>
+                <p class="sub">PHP · JSP · ASP</p>
+                <div class="step"><i>1</i><span>링크를 누를 때마다 <b>새 페이지를 통째로</b> 받는다</span></div>
+                <div class="step"><i>2</i><span>화면 쪽 사람은 디자인을 HTML · CSS 로 옮기는 사람</span></div>
+                <div class="step"><i>3</i><span>한국에서는 이 일을 <b>웹 퍼블리셔</b>라고 불렀다</span></div>
+            </div>
+            <div class="lane data">
+                <h3 style="color:var(--teal)">지금 — 서버는 데이터만 보낸다</h3>
+                <p class="sub">JSON · 브라우저의 JavaScript 가 화면을 만든다</p>
+                <div class="step"><i>1</i><span>서버는 <code>{"count": 3}</code> 같은 <b>데이터만</b></span></div>
+                <div class="step"><i>2</i><span>화면 쪽에 로그인 상태 · 장바구니 · 입력 검사 · 화면 전환 같은 <b>로직</b>이 생겼다</span></div>
+                <div class="step"><i>3</i><span>이걸 맡는 사람이 <b>프론트엔드 개발자</b></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11 기술 · 기기 -->
+    <section class="slide">
+        <p class="kicker">여러 갈래에서 보기 2 · 3 — 기술과 기기</p>
+        <h2>브라우저가 할 수 있는 일이 늘고, 화면은 여러 개가 됐다</h2>
+        <div class="timeline">
+            <div class="tl"><span class="y">1999</span><p><code>XMLHttpRequest</code> — 페이지를 바꾸지 않고 서버와 데이터를 주고받는 기능</p></div>
+            <div class="tl"><span class="y">2004 ~ 05</span><p>Gmail · Google 지도 — “설치 없이 쓰는 프로그램” <small>이 방식에 Ajax 라는 이름이 붙었다 (2005)</small></p></div>
+            <div class="tl"><span class="y">2007</span><p>아이폰 이후 휴대전화 · 태블릿 · 모니터 — <b>화면 폭이 제각각</b> <small>지난 시간의 반응형이 여기서 나왔다 · 플래시가 모바일에서 안 돌면서 표준 HTML · CSS · JavaScript 로 모였다</small></p></div>
+            <div class="tl"><span class="y">2008</span><p>Chrome 의 V8 엔진 — JavaScript 가 몇 배 빨라져 큰 프로그램도 브라우저에서</p></div>
+        </div>
+    </section>
+
+    <!-- 12 한국 -->
+    <section class="slide">
+        <p class="kicker">여러 갈래에서 보기 4 — 한국: 조금 늦게, 하지만 크게</p>
+        <h2>IE 와 ActiveX 에 오래 묶여 있었다</h2>
+        <div class="flow" style="margin-top:20px">
+            <div class="box rose">IE + ActiveX<small>공인인증서 · 보안 프로그램</small></div>
+            <div class="arrow">→</div>
+            <div class="box">표준 웹으로<small>2010 년대 중후반</small></div>
+            <div class="arrow">→</div>
+            <div class="box">공인인증서 의무 폐지<small>2020</small></div>
+            <div class="arrow">→</div>
+            <div class="box teal">IE 지원 종료<small>2022</small></div>
+        </div>
+        <p style="margin-top:48px">그래서 한국에서 “프론트엔드 개발자”가 흔해진 것은 대략 <b>2010 년대 중반 이후</b>다.</p>
+    </section>
+
+    <!-- 13 질문 -->
+    <section class="slide question">
+        <p class="q">Q.</p>
+        <h2>그럼 옛날 방식<br>(서버가 HTML 을 만들기)은<br>사라졌을까?</h2>
+    </section>
+
+    <!-- 14 답 -->
+    <section class="slide">
+        <p class="kicker">A. 아니다 — 다시 돌아왔다</p>
+        <h2>첫 화면은 서버가, 그 뒤는 브라우저가</h2>
+        <ul>
+            <li>브라우저가 화면을 다 만들면 <b>첫 화면이 늦고</b>, 검색 엔진이 내용을 잘 못 읽는다.</li>
+            <li>그래서 지금은 첫 화면은 서버가 만들고, 그 뒤는 브라우저가 이어받는 방식(<b>SSR</b>)을 많이 쓴다.</li>
+        </ul>
+        <div class="flow" style="margin-top:40px">
+            <div class="box"><img src="../img/logos/nodedotjs.svg" alt="" style="height:40px;display:block;margin:0 auto 8px">Node.js 로 SEO · SSR</div>
+            <div class="box">Java 에서는<small>JSP · Thymeleaf</small></div>
+        </div>
+    </section>
+
+    <!-- 15 React 개요 -->
+    <section class="slide">
+        <img class="head-logo" src="../img/logos/react.svg" alt="">
+        <p class="kicker">React 는 왜 나왔을까</p>
+        <h2>화면을 “직접 고치는” 대신<br><b>“데이터만 바꾸면 화면이 따라오게”</b></h2>
+        <div class="ladder" style="margin-top:56px">
+            <div><span class="n">1</span><b>바닐라 JS</b>직접 고친다</div>
+            <div><span class="n">2</span><b>jQuery</b>쉽게 고친다</div>
+            <div><span class="n">3</span><b>JS 가 좋아짐</b>jQuery 가 덜 필요</div>
+            <div><span class="n">4</span><b>SPA</b>페이지를 바꾸지 않는다</div>
+            <div class="on"><span class="n">5</span><b>React</b>데이터가 바뀌면 화면이 따라온다</div>
+        </div>
+    </section>
+
+    <!-- 16 바닐라 -->
+    <section class="slide">
+        <p class="kicker">1단계 · 순수 JavaScript (바닐라)</p>
+        <h2>요소를 <b>찾아서 직접</b> 고친다</h2>
+        <div class="cols" style="grid-template-columns:1.15fr 1fr">
+            <pre><span class="k">const</span> count = document.getElementById(<span class="s">'count'</span>);
+button.addEventListener(<span class="s">'click'</span>, () =&gt; {
+    count.textContent =
+        Number(count.textContent) + 1;
+});</pre>
+            <ul>
+                <li>장바구니 숫자가 머리글 · 옆 메뉴 · 결제 버튼 <b>세 곳</b>에 있으면 세 곳을 다 찾아 고친다</li>
+                <li>하나 빠뜨리면 숫자가 <b>어긋난다</b></li>
+                <li class="note">2000 년대에는 브라우저마다 같은 기능을 쓰는 방법도 달랐다</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 17 jQuery -->
+    <section class="slide">
+        <img class="head-logo" src="../img/logos/jquery.svg" alt="">
+        <p class="kicker">2단계 · jQuery (2006)</p>
+        <h2><b>쉽게</b> 고친다</h2>
+        <pre style="margin-bottom:30px">$(<span class="s">'#count'</span>).text(Number($(<span class="s">'#count'</span>).text()) + 1);</pre>
+        <ul>
+            <li>브라우저마다 다른 부분을 맞춰 주고, 요소 찾기 · 효과 · Ajax 를 <b>짧게</b> 쓰게 했다 — 한때 웹사이트 대부분이 썼다</li>
+            <li>하지만 <b>“찾아서 직접 고친다”</b>는 방식은 그대로 — 화면이 커지면 어디서 무엇을 고치는지 얽혔다</li>
+        </ul>
+    </section>
+
+    <!-- 18 JS 가 좋아짐 -->
+    <section class="slide">
+        <p class="kicker">3단계 · JavaScript 자체가 좋아졌다</p>
+        <h2>jQuery 가 <b>덜 필요</b>해졌다</h2>
+        <table>
+            <tr><th>예전에 jQuery 로 하던 것</th><th class="hl">지금 JavaScript 기본 기능</th></tr>
+            <tr><td><code>$('.item')</code></td><td class="hl"><code>document.querySelectorAll('.item')</code></td></tr>
+            <tr><td><code>$.ajax(...)</code></td><td class="hl"><code>fetch(...)</code></td></tr>
+            <tr><td>브라우저 차이 맞추기</td><td class="hl">표준을 잘 지키는 브라우저들 (IE 퇴장)</td></tr>
+        </table>
+        <ul style="margin-top:26px">
+            <li><b>2015 ES2015(ES6)</b> — <code>let</code> · <code>const</code> · 화살표 함수 · <code>class</code> · 모듈 · <code>Promise</code></li>
+            <li><b>2017</b> <code>async</code> / <code>await</code> — 서버를 기다리는 코드를 위에서 아래로 읽히게</li>
+        </ul>
+    </section>
+
+    <!-- 19 SPA -->
+    <section class="slide">
+        <p class="kicker">4단계 · SPA (Single Page Application)</p>
+        <h2>HTML 은 <b>한 번만</b> 받고, 그 뒤로는 JavaScript 가 화면을 바꿔 끼운다</h2>
+        <table>
+            <tr><th></th><th>여러 페이지 (예전)</th><th class="hl">SPA</th></tr>
+            <tr><td>화면 전환</td><td>서버에서 새 HTML 을 받음</td><td class="hl">JavaScript 가 화면 일부를 바꿈</td></tr>
+            <tr><td>서버가 주는 것</td><td>HTML</td><td class="hl">데이터 (JSON)</td></tr>
+            <tr><td>좋은 점</td><td>첫 화면이 빠름 · 검색에 잘 잡힘</td><td class="hl">앱처럼 부드러움</td></tr>
+            <tr><td>약한 점</td><td>누를 때마다 깜빡임</td><td class="hl">첫 화면이 늦음 · 검색에 약함 → SSR 로 보완</td></tr>
+        </table>
+        <p class="note" style="margin-top:20px">SPA 화면 코드가 수천 줄이 되자 Backbone · AngularJS(2010) 같은 프레임워크가 나왔다.</p>
+    </section>
+
+    <!-- 20 React -->
+    <section class="slide">
+        <img class="head-logo" src="../img/logos/react.svg" alt="">
+        <p class="kicker">5단계 · React (2013, Facebook)</p>
+        <h2>화면을 고치지 말고, <b>데이터(상태)를 바꾸면</b><br>React 가 화면을 다시 그린다</h2>
+        <div class="cols" style="grid-template-columns:1.2fr 1fr">
+            <pre><span class="k">function</span> Counter() {
+    <span class="k">const</span> [count, setCount] = useState(0);
+    <span class="k">return</span> (
+        &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+            담기 {count}
+        &lt;/button&gt;
+    );
+}</pre>
+            <p class="note" style="margin-top:6px">Facebook 은 알림 숫자 · 채팅 · 뉴스피드가 한 화면에서 따로 바뀌면서 <b>숫자가 서로 어긋나는</b> 문제를 겪었다.<br><br>그래서 생각을 뒤집었다.</p>
+        </div>
+    </section>
+
+    <!-- 21 React 의 생각 -->
+    <section class="slide">
+        <p class="kicker">React 의 생각</p>
+        <p class="formula">화면 = 함수(<em>상태</em>)</p>
+        <p class="note" style="text-align:center;margin:0 0 22px">상태가 같으면 화면도 같다</p>
+        <table>
+            <tr><td><b>선언형</b></td><td>“어떻게 고칠지”가 아니라 “이 상태면 이렇게 보인다”만 적는다</td></tr>
+            <tr><td><b>컴포넌트</b></td><td>화면을 레고처럼 조각(버튼 · 카드 · 머리글)으로 나눠 다시 쓴다</td></tr>
+            <tr><td><b>한 방향 데이터 흐름</b></td><td>데이터는 부모 → 자식으로만 — 어디서 바뀌었는지 찾기 쉽다</td></tr>
+            <tr><td><b>가상 DOM</b> · <b>JSX</b></td><td>바뀐 부분만 계산해 반영 · JavaScript 안에 HTML 처럼 생긴 코드</td></tr>
+        </table>
+    </section>
+
+    <!-- 22 질문 -->
+    <section class="slide question">
+        <p class="q">Q.</p>
+        <h2>자바에서 배운 것과<br>닮은 데가 있을까?</h2>
+    </section>
+
+    <!-- 23 답 -->
+    <section class="slide">
+        <p class="kicker">A. 있다 — 이름만 다를 뿐 같은 생각</p>
+        <h2>Java 에서 배운 설계가 화면에서도</h2>
+        <table>
+            <tr><th>React</th><th>Java 에서 배운 것</th></tr>
+            <tr><td><b>컴포넌트</b></td><td>클래스로 부품을 나누고 조합하던 것 — 상속보다 조합</td></tr>
+            <tr><td><b>이벤트</b> <code>onClick</code></td><td>옵저버 패턴 — 눌리면 등록해 둔 함수를 불러 준다</td></tr>
+            <tr><td><b>한 방향 흐름</b></td><td>결합도 낮추기 — 누가 누구를 바꾸는지 얽히지 않게</td></tr>
+        </table>
+    </section>
+
+    <!-- 24 지금 -->
+    <section class="slide">
+        <p class="kicker">지금의 프론트엔드 — 흐름만</p>
+        <h2>요즘 어떤 도구를 쓸까</h2>
+        <table>
+            <tr><th>흐름</th><th>무엇</th></tr>
+            <tr><td><img class="ic" src="../img/logos/react.svg" alt="">React 가 가장 널리</td><td>Vue · Angular · Svelte 도 있지만 채용 · 자료가 가장 많다</td></tr>
+            <tr><td><img class="ic" src="../img/logos/typescript.svg" alt="">TypeScript 가 기본처럼</td><td>JavaScript 에 <b>Java 같은 타입</b>을 붙인 것 — 큰 프로젝트는 대부분 쓴다</td></tr>
+            <tr><td><img class="ic" src="../img/logos/nextdotjs.svg" alt="">다시 서버와 손잡기</td><td>Next.js 같은 메타 프레임워크로 SSR · 검색 노출</td></tr>
+            <tr><td><img class="ic" src="../img/logos/tailwindcss.svg" alt="">유틸리티 CSS</td><td>클래스 이름만으로 꾸미는 Tailwind CSS</td></tr>
+            <tr><td><img class="ic" src="../img/logos/vite.svg" alt="">빠른 개발 도구</td><td>Vite 같은 빌드 도구 · 저장하면 바로 반영</td></tr>
+            <tr><td>AI 와 함께 코딩</td><td>코드 작성 · 설명을 AI 도구가 돕는다</td></tr>
+        </table>
+    </section>
+
+    <!-- 25 정리 -->
+    <section class="slide">
+        <p class="kicker">오늘 본 것 — 한 줄씩</p>
+        <h2>정리</h2>
+        <div class="recap">
+            <div><b>JavaScript 는 왜</b><span>브라우저가 직접 실행하는 유일한 언어 — 지금은 서버 · 앱까지</span></div>
+            <div><b>프론트엔드는 왜</b><span>웹이 문서에서 프로그램이 되면서, 화면에 로직이 생겼다</span></div>
+            <div><b>React 는 왜</b><span>직접 고치다 얽히자 — <b>화면 = 함수(상태)</b></span></div>
+        </div>
+    </section>
+
+</body>
+</html>

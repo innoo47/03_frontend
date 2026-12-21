@@ -16,6 +16,7 @@
             color: white;
             background-color: #16324f;
             /* 1. .site-header 기본 규칙에 flex-direction: column을 더한다. */
+            flex-direction: column;
         }
 
         .site-header a {
@@ -23,6 +24,13 @@
         }
 
         /* 2. 기본 규칙 뒤에, 폭이 768px 이상이면 flex-direction이 row가 되는 min-width 미디어 쿼리를 쓴다. */
+        @media (min-width: 768px) {
+            .site-header {
+                flex-direction: row;
+                align-items: center;
+                gap: 20px;
+            }
+        }
     </style>
 </head>
 <body>

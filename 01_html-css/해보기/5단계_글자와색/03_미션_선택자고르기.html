@@ -6,10 +6,20 @@
     <title>선택자 고르기</title>
     <style>
         /* 1. 모든 메뉴의 글자 크기를 18px로 하는 태그 선택자 규칙을 쓴다. */
-
+        li {
+            font-size: 18.px;
+        }
         /* 2. class가 sold-out인 메뉴의 글자색을 gray로 하는 클래스 선택자 규칙을 쓴다. */
-
+        .sold-out {
+            color: gray;
+        }
         /* 3. id가 today인 메뉴의 배경색을 #fff3cd로 하는 아이디 선택자 규칙을 쓴다. */
+        #today {
+            background-color: #fff3cd;
+        }
+        .sold-out, #today {
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>

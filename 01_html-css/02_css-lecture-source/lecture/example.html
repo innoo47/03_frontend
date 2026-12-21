@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메뉴 한 줄</title>
+    <style>
+        .row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 16px;
+            align-items: baseline;
+            width: 320px;
+            border-bottom: 1px dashed gray;
+        }
+        .name { grid-column: 1; grid-row: 1; margin: 0; font-size: 21px; }
+        .kind { grid-column: 1; grid-row: 2; margin: 0; }
+        .price { grid-column: 2; grid-row: 1; margin: 0; }
+        .badge {
+            grid-column: 2;
+            grid-row: 2;
+            justify-self: end;
+            border: 2px solid teal;
+        }
+    </style>
+</head>
+<body>
+<article class="row">
+    <span class="badge">인기</span>
+    <h3 class="name">비빔밥</h3>
+    <p class="kind">한식</p>
+    <p class="price">9,000원</p>
+</article>
+</body>
+</html>

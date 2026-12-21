@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>할인가 표시</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        #menus { list-style: none; padding: 0; }
+        .menu {
+            display: flex;
+            gap: 12px;
+            width: 360px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .menu strong { flex-grow: 1; }
+        .menu.discount .price { color: #999999; text-decoration: line-through; }
+        .sale { color: crimson; font-weight: bold; }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h1>오늘의 할인</h1>
+<ul id="menus">
+    <li class="menu" data-price="4500" data-rate="10">
+        <strong>열무김치라떼</strong>
+        <span class="price">4,500원</span>
+        <span class="sale"></span>
+    </li>
+    <li class="menu" data-price="5000" data-rate="0">
+        <strong>우럭스무디</strong>
+        <span class="price">5,000원</span>
+        <span class="sale"></span>
+    </li>
+    <li class="menu" data-price="20000" data-rate="25">
+        <strong>한우딸기국밥</strong>
+        <span class="price">20,000원</span>
+        <span class="sale"></span>
+    </li>
+</ul>
+</body>
+</html>

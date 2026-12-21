@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transform</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .card {
+            width: 120px;
+            padding: 24px;
+            border: 1px solid #dddddd;
+            background-color: #ffffff;
+        }
+
+        .card:hover {
+            margin-top: -8px;
+            width: 140px;
+            /* TODO: 주변을 밀지 않고 위로 8px 떠오르며 1.05배 커지게 바꾼다 */
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border: 2px solid #d94f70;
+            color: #d94f70;
+            /* TODO: 도장처럼 시계 반대 방향으로 4도 기울인다 */
+        }
+    </style>
+</head>
+<body>
+    <div class="row">
+        <div class="card">떡볶이</div>
+        <div class="card">김밥</div>
+        <div class="card">순대</div>
+    </div>
+    <p>가운데 카드에 마우스를 올렸을 때 옆 카드와 아래 글이 움직이나요?</p>
+    <span class="badge">인기</span>
+</body>
+</html>

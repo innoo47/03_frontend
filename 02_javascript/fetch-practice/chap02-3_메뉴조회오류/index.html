@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메뉴 조회</title>
+    <style>
+        body { margin: 24px; font-family: sans-serif; }
+        #result { min-height: 24px; padding: 12px 16px; border-radius: 8px; background: #f1f3f4; }
+        #result.error { color: #b3261e; background: #fce8e6; }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h2>메뉴 코드로 조회하기</h2>
+<form id="search">
+    <input id="menu-code" type="number" min="1" placeholder="메뉴 코드" required>
+    <button>조회</button>
+</form>
+<p id="result">메뉴 코드를 입력하고 조회 버튼을 누른다.</p>
+</body>
+</html>

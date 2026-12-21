@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메뉴 관리</title>
+    <style>
+        body { margin: 24px; font-family: sans-serif; color: #222; }
+        h2 { margin-top: 0; }
+        .panel { padding: 16px; margin-bottom: 16px; border: 1px solid #ddd; border-radius: 8px; }
+        #menu-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        #menu-name { width: 160px; }
+        #menu-price { width: 100px; }
+        #message { min-height: 24px; padding: 8px 12px; border-radius: 8px; background: #e6f4ea; }
+        #message.error { color: #b3261e; background: #fce8e6; }
+        #menu-list { padding: 0; list-style: none; }
+        #menu-list li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+        #menu-list .info { flex: 1; }
+        #menu-list .sold-out { color: #888; }
+        #menu-list .price-input { width: 90px; }
+    </style>
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+<h2>메뉴 관리</h2>
+
+<section class="panel">
+    <h3>메뉴 등록</h3>
+    <!-- 서버의 400 메시지를 확인하려고 입력 칸에 최솟값·필수 제한을 두지 않았다. -->
+    <form id="menu-form">
+        <input id="menu-name" name="menuName" placeholder="메뉴 이름">
+        <input id="menu-price" name="menuPrice" type="number" placeholder="가격">
+        <select id="form-category" name="categoryCode"></select>
+        <label><input type="radio" name="orderableStatus" value="Y" checked> 주문 가능</label>
+        <label><input type="radio" name="orderableStatus" value="N"> 주문 불가</label>
+        <button>등록</button>
+    </form>
+</section>
+
+<p id="message"></p>
+
+<section class="panel">
+    <h3>메뉴 목록</h3>
+    <label>카테고리
+        <select id="filter">
+            <option value="">전체</option>
+        </select>
+    </label>
+    <span id="count"></span>
+    <ul id="menu-list"></ul>
+</section>
+</body>
+</html>

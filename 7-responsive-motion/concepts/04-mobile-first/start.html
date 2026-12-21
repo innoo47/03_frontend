@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 우선</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        /* 넓은 화면을 기준으로 먼저 쓴 코드 */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        /* 좁은 화면에서 위의 값을 하나씩 «되돌리는» 규칙 */
+        @media (max-width: 767px) {
+            .site-header {
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+            }
+
+            .main-nav {
+                gap: 12px;
+            }
+        }
+
+        /* TODO: 좁은 화면을 기본으로 다시 쓰고, 넓은 화면은 min-width 로 덧붙인다 */
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="logo">말랑 분식</h1>
+        <nav class="main-nav">
+            <a href="#">메뉴</a>
+            <a href="#">주문하기</a>
+            <a href="#">오시는 길</a>
+        </nav>
+    </header>
+</body>
+</html>

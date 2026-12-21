@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@keyframes</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        @keyframes blink {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .badge {
+            padding: 2px 8px;
+            background-color: #d94f70;
+            color: #ffffff;
+            animation: blink 1s infinite alternate;
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #dddddd;
+            border-top-color: #1f7f7a;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <p>새 주문 <span class="badge">NEW</span></p>
+    <div class="loader"></div>
+    <p>마우스를 올리지 않아도 계속 움직이게 하려면?</p>
+</body>
+</html>

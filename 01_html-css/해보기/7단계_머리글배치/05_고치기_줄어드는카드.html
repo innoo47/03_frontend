@@ -11,18 +11,23 @@
 
         .cards {
             display: flex;
-            gap: 10px;
         }
 
         .card {
+            flex: 0 0 200px;
             width: 200px;
             padding: 12px;
             border: 1px solid #dddddd;
         }
+
+        .wrap {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
     </style>
 </head>
 <body>
-<div class="cards">
+<div class="cards wrap">
     <div class="card">김치찌개</div>
     <div class="card">된장찌개</div>
     <div class="card">비빔밥</div>

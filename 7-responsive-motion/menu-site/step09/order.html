@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주문하기</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="logo"><a href="index.html">ohgiraffers 레스토랑</a></h1>
+        <nav class="main-nav" aria-label="주요 메뉴">
+            <a href="index.html">메뉴</a>
+            <a href="order.html">주문하기</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>주문하기</h2>
+            <form class="order-form" action="order.html" method="get">
+                <p>
+                    <label for="name">이름</label>
+                    <input type="text" id="name" name="name" minlength="2" maxlength="20" required>
+                </p>
+                <p>
+                    <label for="phone">연락처</label>
+                    <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" pattern="010-[0-9]{4}-[0-9]{4}" title="010-0000-0000 모양으로 적는다" required>
+                </p>
+                <p>
+                    <label for="menu">메뉴</label>
+                    <select id="menu" name="menu">
+                        <option value="1">열무김치라떼</option>
+                        <option value="2">흑마늘아메리카노</option>
+                        <option value="3">우럭스무디</option>
+                        <option value="4">까나리코코넛쥬스</option>
+                        <option value="5">생마늘샐러드</option>
+                        <option value="6">한우딸기국밥</option>
+                        <option value="7">홍어마카롱</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="amount">수량</label>
+                    <input type="number" id="amount" name="amount" min="1" max="10" value="1">
+                </p>
+                <fieldset>
+                    <legend>받는 방법</legend>
+                    <label><input type="radio" name="pickup" value="store" checked> 매장에서 먹기</label>
+                    <label><input type="radio" name="pickup" value="takeout"> 포장</label>
+                </fieldset>
+                <p>
+                    <label for="request">요청 사항</label><br>
+                    <textarea id="request" name="request" rows="3"></textarea>
+                </p>
+                <button type="submit">주문하기</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>ohgiraffers 레스토랑 · 처음 보는 메뉴는 계산대에서 한 입 맛보기를 부탁하세요.</p>
+    </footer>
+</body>
+</html>

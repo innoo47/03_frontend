@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미디어 쿼리</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .cards li {
+            padding: 16px;
+            border: 1px solid #dddddd;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 767px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <ul class="cards">
+        <li>매콤 크림 떡볶이 세트</li>
+        <li>치즈 듬뿍 감자 그라탕</li>
+        <li>바질 토마토 파스타</li>
+        <li>수제 레몬 에이드</li>
+    </ul>
+</body>
+</html>

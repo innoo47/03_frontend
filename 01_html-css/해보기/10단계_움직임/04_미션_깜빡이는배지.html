@@ -10,9 +10,21 @@
             padding: 2px 8px;
             color: white;
             background-color: #d62828;
+            animation-name: blink;
+            animation-duration: 1s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
         }
 
         /* 1. 이름이 blink인 @keyframes를 만들고, from에서 opacity는 1, to에서 0.3으로 한다. */
+        @keyframes blink {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0.3;
+            }
+        }
 
         /* 2. .badge에 애니메이션 이름 blink와 한 번 걸리는 시간 1s를 정한다. */
 

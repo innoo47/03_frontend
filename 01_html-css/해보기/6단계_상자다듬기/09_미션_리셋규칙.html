@@ -5,16 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>리셋 규칙</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         /* 1. 모든 요소의 box-sizing을 border-box로 한다. */
 
         /* 2. body, h1, p, ul의 바깥쪽 여백을 0으로 한다. */
+        body,
+        h1,
+        p,
+        ul {
+            margin: 0;
+        }
 
         /* 3. ul의 안쪽 여백을 0으로 하고 목록 기호를 없앤다. */
+        ul {
+            padding: 0;
+            list-style-type: none;
+        }
 
         .site-header {
             padding: 12px;
             color: white;
             background-color: #16324f;
+        }
+
+        body button {
+            font-family: inherit;
+            font-size: inherit;
         }
     </style>
 </head>
@@ -27,5 +45,6 @@
     <li>비빔밥</li>
 </ul>
 <p>목록 아래 문단이다.</p>
+<button>버튼</button>
 </body>
 </html>

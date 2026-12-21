@@ -1,0 +1,371 @@
+/* 색과 글꼴 */
+
+:root {
+    --paper-color: #ffffff;
+    --ink-color: #5a2341;
+    --muted-color: #7b4f67;
+    --line-color: #cebdc6;
+    --point-color: #1f7f7a;
+    --title-font: "Gowun Batang", "Batang", serif;
+    --body-font: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+/* 기본 스타일 정리 */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* 공통 */
+
+body {
+    margin: 0;
+    font-family: var(--body-font);
+    line-height: 1.6;
+    word-break: keep-all;
+    color: var(--ink-color);
+    background-color: var(--paper-color);
+}
+
+a {
+    color: var(--point-color);
+    text-underline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--point-color);
+    outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--title-font);
+    line-height: 1.25;
+}
+
+h2 {
+    margin: 0 0 24px;
+    padding-bottom: 8px;
+    font-size: clamp(24px, 3vw, 32px);
+    border-bottom: 3px double var(--ink-color);
+}
+
+main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+}
+
+main > section {
+    margin-top: 56px;
+}
+
+/* 머리글과 바닥글 */
+
+.site-header {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 12px;
+    border-bottom: 2px solid var(--ink-color);
+}
+
+.logo {
+    margin: 0;
+    font-size: clamp(28px, 6vw, 44px);
+}
+
+.logo a {
+    color: var(--ink-color);
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    gap: 4px;
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+.main-nav a {
+    display: inline-block;
+    padding: 10px 12px;
+    font-weight: bold;
+    color: var(--ink-color);
+    text-decoration: none;
+}
+
+.site-footer {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+    font-size: 15px;
+    color: var(--muted-color);
+    border-top: 2px solid var(--ink-color);
+}
+
+/* 소개 */
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+}
+
+.intro img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border: 2px solid var(--ink-color);
+}
+
+.intro h2 {
+    margin-bottom: 16px;
+    padding-bottom: 0;
+    font-size: clamp(26px, 4vw, 40px);
+    border-bottom: none;
+}
+
+.intro p {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.intro a {
+    display: inline-block;
+    padding: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 메뉴: 점선으로 나눈 메뉴판 한 줄 */
+
+.menu-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: 56px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line-color);
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: #f6eef2;
+    }
+}
+
+.card__name {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 21px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card p {
+    margin: 0;
+}
+
+.card__category {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+.card__price {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.card__badge {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--point-color);
+    border: 2px solid var(--point-color);
+    border-radius: 3px;
+    transform: rotate(-4deg);
+}
+
+.card--sold-out {
+    .card__name,
+    .card__price {
+        color: var(--muted-color);
+        text-decoration: line-through;
+    }
+    .card__badge {
+        color: var(--ink-color);
+        border-color: var(--ink-color);
+    }
+    &:hover {
+        background-color: transparent;
+    }
+}
+
+/* 영업시간 */
+
+.hours {
+    width: 100%;
+    max-width: 420px;
+    border-collapse: collapse;
+}
+
+.hours th,
+.hours td {
+    padding: 10px 0;
+    text-align: left;
+    border-bottom: 1px dashed var(--line-color);
+}
+
+.hours th {
+    font-size: 14px;
+    color: var(--muted-color);
+    border-bottom: 2px solid var(--ink-color);
+}
+
+.hours th:last-child,
+.hours td:last-child {
+    text-align: right;
+}
+
+/* 주문 양식 */
+
+.order-form {
+    max-width: 520px;
+}
+
+.order-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 20px;
+}
+
+.order-form label {
+    font-weight: bold;
+}
+
+.order-form br {
+    display: none;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+    padding: 10px 12px;
+    font-size: 16px;
+    color: var(--ink-color);
+    border: 2px solid var(--ink-color);
+    border-radius: 3px;
+}
+
+.order-form fieldset {
+    margin: 0 0 20px;
+    padding: 12px 16px 16px;
+    border: 2px solid var(--ink-color);
+    border-radius: 3px;
+}
+
+.order-form fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-right: 20px;
+    font-weight: normal;
+}
+
+.order-form input[type="number"] {
+    max-width: 120px;
+}
+
+.order-form input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--point-color);
+}
+
+.order-form button {
+    min-height: 48px;
+    padding: 12px 28px;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--paper-color);
+    background-color: var(--ink-color);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--point-color);
+    }
+}
+
+/* 태블릿 이상 */
+
+@media (min-width: 768px) {
+    .site-header {
+        flex-direction: row;
+    }
+    .intro {
+        flex-direction: row;
+    }
+    .intro img {
+        width: 400px;
+    }
+    .menu-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 넓은 화면 */
+
+@media (min-width: 1024px) {
+    .intro {
+        gap: 64px;
+    }
+    .intro img {
+        width: 480px;
+        flex-shrink: 0;
+    }
+}

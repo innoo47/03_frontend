@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>script defer</title>
+    <!-- defer가 있으면 HTML을 끝까지 읽은 뒤에 스크립트를 실행한다. -->
+    <!-- defer를 빼면 아래 p 요소가 아직 없어서 querySelector가 null을 돌려주고 -->
+    <!-- TypeError: Cannot set properties of null (setting 'textContent') 오류가 난다. -->
+    <script src="02_script-defer.js" defer></script>
+</head>
+<body>
+  <h1>script defer</h1>
+  <p id="message">스크립트가 실행되기 전의 글자</p>
+</body>
+</html>

@@ -6,22 +6,26 @@
     <title>변수로 바꾸기</title>
     <style>
         /* 1. :root 규칙에 변수 --main-color를 만들고 값을 #16324f로 한다. */
+        :root {
+            --main-color: #16324f;
+            --light-color: #fff;
+        }
 
         /* 2. h2의 color, .box의 border-color, .button의 background-color를 모두 var(--main-color)로 바꾼다. */
 
         h2 {
-            color: #16324f;
+            color: var(--main-color);
         }
 
         .box {
             border: 2px solid;
-            border-color: #16324f;
+            border-color: var(--main-color);
             padding: 12px;
         }
 
         .button {
-            color: white;
-            background-color: #16324f;
+            color: var(--light-color);
+            background-color: var(--main-color);
         }
     </style>
 </head>

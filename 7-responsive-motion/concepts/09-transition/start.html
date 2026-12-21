@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transition</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        .order {
+            padding: 12px 24px;
+            border: none;
+            background-color: #16324f;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .order:hover {
+            background-color: #1f7f7a;
+            transition: background-color 0.4s;
+            /* TODO: 올릴 때는 천천히 바뀌는데 뗄 때는 순간적으로 돌아온다. transition 을 옮긴다 */
+        }
+    </style>
+</head>
+<body>
+    <button class="order">주문하기</button>
+    <p>마우스를 올릴 때와 뗄 때를 비교해 보세요.</p>
+</body>
+</html>

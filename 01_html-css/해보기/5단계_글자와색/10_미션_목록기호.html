@@ -6,10 +6,21 @@
     <title>목록 기호</title>
     <style>
         /* 1. class가 menu인 목록의 기호를 square로 한다. */
+        .menu {
+            list-style-type: square;
+        }
 
         /* 2. class가 order인 목록의 번호를 decimal-leading-zero로 한다. */
+        .order {
+            /* list-style-type: decimal-leading-zero; */
+            list-style-type: upper-alpha;
+        }
 
         /* 3. class가 plain인 목록의 기호를 없애고 왼쪽 안쪽 여백을 0으로 한다. */
+        .plain {
+            list-style-type: none;
+            padding-left: 0;
+        }
     </style>
 </head>
 <body>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>:focus-visible</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        /* 마우스로 누를 때 생기는 윤곽선이 보기 싫어서 많이들 지웠던 코드 */
+        *:focus {
+            outline: none;
+        }
+
+        button {
+            padding: 8px 16px;
+        }
+
+        /* TODO: 위 규칙을 지우고, 키보드로 왔을 때만 민트색 윤곽선이 보이게 한다 */
+        /* TODO: 고른 라디오 단추를 민트색으로 바꾼다 */
+    </style>
+</head>
+<body>
+    <form>
+        <label>이름 <input type="text" required></label>
+        <p>
+            <label><input type="radio" name="way" checked> 매장에서 먹기</label>
+            <label><input type="radio" name="way"> 포장하기</label>
+        </p>
+        <button>주문하기</button>
+    </form>
+    <p>마우스를 쓰지 말고 Tab 키만으로 이동해 보세요. 지금 어디에 있나요?</p>
+</body>
+</html>

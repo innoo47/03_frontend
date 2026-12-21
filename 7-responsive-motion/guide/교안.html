@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>CSS 마지막 날 교안</title><style>
+@page { size: A4; margin: 16mm 14mm; }
+body { font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif; color: #222; font-size: 11pt; line-height: 1.6; max-width: 820px; margin: 0 auto; }
+h1 { color: #16324f; font-size: 22pt; border-bottom: 3px solid #1f7f7a; padding-bottom: 6px; }
+h1.chapter { page-break-before: always; }
+h2 { color: #16324f; font-size: 15pt; margin-top: 28px; page-break-after: avoid; }
+h3 { font-size: 12pt; }
+code { background: #f1f3f5; padding: 1px 4px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #16324f; color: #f1f3f5; padding: 12px 14px; border-radius: 6px; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; page-break-inside: avoid; }
+th, td { border: 1px solid #d0d5da; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #e8f5f4; }
+blockquote { margin: 10px 0; padding: 8px 12px; background: #fdf6e3; border-left: 4px solid #e0a43a; }
+figure { margin: 12px 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 360px; }
+hr { border: none; border-top: 1px dashed #ccc; margin: 22px 0; }
+details { background: #f6f8fa; padding: 6px 10px; border-radius: 4px; }
+</style></head><body>
+<h1>CSS 마지막 날 — 반응형 · 움직임과 완성 점검</h1>
+<p>오늘은 메뉴판 사이트를 <strong>휴대전화에서도 보기 좋게</strong> 만들고, 마우스 · 키보드에 <strong>반응하게</strong> 만들어 완성한다.</p>
+<ul><li>오전: 5장 반응형 — 화면 폭에 맞춰 배치 바꾸기</li><li>오후: 6장 움직임과 완성 점검 — 반응 · 움직임 넣고 마무리</li></ul>
+<blockquote><strong>핵심</strong> — 오늘은 개념마다 «이게 없으면 무엇이 깨지나»를 먼저 보고, «왜 있나 · 언제 쓰나»를 정리한 뒤 코드를 친다.</blockquote>
+<hr>
+<h2>준비</h2>
+<ul><li>실습 폴더의 <code>concepts/</code> 에는 개념마다 <code>start.html</code>(깨진 화면)과 <code>done.html</code>(완성)이 있다.</li><li><code>start.html</code> 의 <code>TODO</code> 주석 자리만 고치면 된다.</li><li>반응형은 개발자 도구 <strong>기기 모드</strong>로 확인한다: <code>Ctrl + Shift + M</code> (맥 <code>Cmd + Shift + M</code>)</li><li>메뉴판을 못 끝냈으면 <code>menu-site/step09</code>(5장 끝) · <code>step10</code>(6장 끝)으로 바꿔서 이어 간다.</li></ul>
+<hr>
+<h1 class="chapter">5장. 반응형 — 화면 폭에 맞추기</h1>
+<h2>01. viewport</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>휴대전화 브라우저는 이 줄이 없으면 «넓은 화면(약 980px)용 페이지»라고 여긴다.</li><li>그래서 페이지를 980px 로 그린 뒤 통째로 작게 줄여서 보여 준다. 글자가 깨알만 해진다.</li></ul>
+<p><strong>언제 쓸까</strong></p>
+<ul><li>모든 페이지의 <code>head</code> 에 늘 넣는다. 반응형의 출발점이다.</li></ul>
+<pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</code></pre>
+<ul><li><code>width=device-width</code> — 페이지 폭을 기기 화면 폭에 맞춘다.</li><li><code>initial-scale=1.0</code> — 처음에 확대 · 축소하지 않는다.</li></ul>
+<figure><img src="img/01.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/01-viewport/start.html</code> 을 기기 모드 375px 로 열고, viewport 를 넣은 뒤 비교한다.</p>
+<blockquote><strong>주의</strong> — CSS 를 아무리 고쳐도 휴대전화에서 작게 보이면, 가장 먼저 이 줄이 있는지 본다.</blockquote>
+<hr>
+<h2>02. 상대 단위</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li><code>px</code> 는 화면이 좁아져도 그대로다. 900px 그림은 375px 화면에서 밖으로 넘친다.</li><li>상대 단위는 <strong>무언가를 기준으로</strong> 크기가 바뀐다.</li></ul>
+<table><tr><th>단위</th><th>기준</th><th>언제 쓸까</th></tr><tr><td><code>%</code></td><td>부모의 폭</td><td>부모 상자에 맞출 때</td></tr><tr><td><code>vw</code> · <code>vh</code></td><td>화면 폭 · 높이의 1/100</td><td>화면에 맞출 때</td></tr><tr><td><code>rem</code></td><td><code>html</code> 의 글자 크기</td><td>글자 · 여백을 일정한 비율로</td></tr><tr><td><code>em</code></td><td>그 요소(또는 부모)의 글자 크기</td><td>글자 크기에 딸린 여백</td></tr></table>
+<p><strong>언제 쓸까</strong> — 그림은 거의 늘 이렇게 둔다.</p>
+<pre><code>img {
+    max-width: 100%;
+}</code></pre>
+<ul><li><code>max-width: 100%</code> — 부모보다 넓어지지 않는다. 원래보다 커지지도 않는다.</li></ul>
+<figure><img src="img/02.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/02-relative-units/start.html</code> · 해 보기 <code>02_고치기_넘치는그림.html</code></p>
+<blockquote><strong>주의</strong> — <code>width: 100%</code> 는 작은 그림도 억지로 늘린다. 넘치는 것만 막으려면 <code>max-width</code>.</blockquote>
+<hr>
+<h2>03. 미디어 쿼리</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>상대 단위로는 칸의 <strong>크기</strong>만 바뀌고 칸의 <strong>수</strong>는 그대로다.</li><li>휴대전화에서 메뉴 두 열을 그대로 두면 칸이 너무 좁아 이름이 «…»로 잘린다.</li></ul>
+<blockquote><strong>핵심</strong> — 미디어 쿼리는 «화면 폭이 이 조건일 때만» 규칙을 적용하는 문법이다.</blockquote>
+<pre><code>@media (max-width: 767px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+<table><tr><th>조건</th><th>뜻</th></tr><tr><td><code>(min-width: 768px)</code></td><td>768px <strong>이상</strong></td></tr><tr><td><code>(max-width: 767px)</code></td><td>767px <strong>이하</strong></td></tr></table>
+<ul><li>배치가 바뀌는 폭을 <strong>브레이크포인트</strong>라고 한다. 오늘은 768px · 1024px 을 쓴다.</li></ul>
+<p><strong>언제 쓸까</strong> — 열 수 · 배치 방향처럼 <strong>크게</strong> 바뀌는 것.</p>
+<figure><img src="img/03.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/03-media-query/start.html</code> · 해 보기 <code>03_미션_두열카드.html</code> · <code>04_고치기_안바뀌는배경.html</code></p>
+<blockquote><strong>주의</strong> — 미디어 쿼리를 기본 규칙보다 <strong>위에</strong> 쓰면, 아래에 있는 기본 규칙이 덮어써서 안 바뀐다. 미디어 쿼리는 아래에.</blockquote>
+<hr>
+<h2>04. 모바일 우선</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>넓은 화면 기준으로 먼저 짜면, 좁은 화면에서 값을 하나씩 <strong>되돌리는</strong> 규칙이 늘어난다.</li><li>좁은 화면이 더 단순하다(대부분 세로 한 줄). 단순한 것을 기본으로 두고 넓은 화면에서 <strong>덧붙이면</strong> 코드가 짧다.</li></ul>
+<pre><code>/* 기본 = 좁은 화면 */
+.site-header {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 넓은 화면에서 덧붙이기 */
+@media (min-width: 768px) {
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}</code></pre>
+<p><strong>언제 쓸까</strong> — 새로 만드는 화면은 처음부터 이 순서로. 모바일 우선이면 <code>min-width</code> 를 쓴다.</p>
+<figure><img src="img/04.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/04-mobile-first/start.html</code> (되돌리는 규칙이 몇 줄인지 세 보고 다시 쓴다) · 해 보기 <code>05_미션_모바일우선머리글.html</code></p>
+<blockquote><strong>주의</strong> — <code>min-width</code> 미디어 쿼리는 <strong>작은 값부터 큰 값 순서로</strong> 쓴다. 768px → 1024px.</blockquote>
+<hr>
+<h2>05. 개발자 도구 기기 모드</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>창을 손으로 줄여 보면 정확한 폭을 알 수 없고 느리다.</li><li>가로 스크롤이 생겼을 때 <strong>어떤 요소가 범인인지</strong> 찾아야 한다.</li></ul>
+<p><strong>언제 쓸까</strong></p>
+<ul><li>폭 375 · 800 · 1200px 을 차례로 확인할 때</li><li>가로 스크롤 범인을 찾을 때 — <code>Elements</code> 에서 요소를 고르며 화면보다 넓은 것을 찾는다</li></ul>
+<figure><img src="img/05.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/05-device-mode/start.html</code> · 해 보기 <code>06_고치기_넓은띠찾기.html</code></p>
+<blockquote><strong>핵심</strong> — 가로 스크롤 범인은 대개 셋 중 하나다: px 로 고정한 <code>width</code>, 큰 그림, 줄이 안 바뀌는 긴 글자(주소 등).</blockquote>
+<hr>
+<h2>06. clamp()</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>글자 크기를 <code>vw</code> 로만 주면 폭에 따라 부드럽게 바뀌지만, 넓은 화면에서 너무 커지고 좁은 화면에서 너무 작아진다.</li><li>미디어 쿼리로 막으면 규칙이 여러 개 필요하다.</li></ul>
+<blockquote><strong>핵심</strong> — <code>clamp(최솟값, 바라는 값, 최댓값)</code> — 바라는 값을 쓰되 범위를 벗어나지 않게 한다.</blockquote>
+<pre><code>.title {
+    font-size: clamp(28px, 8vw, 56px);
+}</code></pre>
+<table><tr><th>함수</th><th>뜻</th><th>예</th></tr><tr><td><code>min(A, B)</code></td><td>둘 중 작은 값</td><td><code>width: min(100%, 600px)</code> — 600px 을 넘지 않는다</td></tr><tr><td><code>max(A, B)</code></td><td>둘 중 큰 값</td><td><code>width: max(50%, 300px)</code> — 300px 보다 좁아지지 않는다</td></tr><tr><td><code>clamp(최소, 바람, 최대)</code></td><td>범위 안의 값</td><td><code>font-size: clamp(20px, 6vw, 40px)</code></td></tr></table>
+<p><strong>언제 쓸까</strong> — 글자 크기 · 여백처럼 <strong>조금씩</strong> 바뀌는 것.</p>
+<figure><img src="img/06.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/06-clamp/start.html</code> · 해 보기 <code>07_미션_한줄로제목크기.html</code></p>
+<blockquote><strong>정리</strong> — <strong>크게 바뀌는 건 미디어 쿼리, 조금씩 바뀌는 건 clamp.</strong></blockquote>
+<hr>
+<h2>5장 과제 — 좁은 화면부터 맞추고 넓은 화면 규칙 덧붙이기</h2>
+<p><code>menu-site/css/style.css</code> 를 고친다.</p>
+<table><tr><th>폭</th><th>머리글 · 소개</th><th>소개 그림</th><th>메뉴 목록</th></tr><tr><td>767px 이하 (기본)</td><td>세로</td><td><code>100%</code></td><td>1열</td></tr><tr><td>768px 이상</td><td>가로</td><td><code>400px</code></td><td>같은 폭 2열</td></tr><tr><td>1024px 이상</td><td>가로 · 간격 <code>64px</code></td><td><code>480px</code> · <code>flex-shrink: 0</code></td><td>2열</td></tr></table>
+<ul><li>글자 크기는 미디어 쿼리 없이 <code>clamp()</code> 로:</li><ul><li><code>.logo</code> → <code>clamp(28px, 6vw, 44px)</code></li><li><code>h2</code> → <code>clamp(24px, 3vw, 32px)</code></li><li><code>.intro h2</code> → <code>clamp(26px, 4vw, 40px)</code></li></ul><li>폭 375px 에서 가로 스크롤이 없어야 한다.</li><li>확인: 기기 모드 375 · 800 · 1200px</li></ul>
+<details open><summary>힌트</summary>
+<ul><li>넓은 화면에서도 세로면 → 미디어 쿼리를 기본 규칙보다 뒤에 썼는지</li><li>폭을 바꿔도 그대로면 → 조건의 숫자와 중괄호 짝</li><li>가로 스크롤이 생기면 → px 로 고정된 요소를 기기 모드에서 찾기</li></ul>
+</details>
+<figure><img src="img/menu.png"></figure>
+<hr>
+<h1 class="chapter">6장. 움직임과 완성 점검</h1>
+<h2>07. :hover</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>사용자는 «이걸 누를 수 있나?»를 마우스를 올린 순간 알고 싶다.</li><li>반응이 없으면 눌러도 되는지 헷갈린다.</li></ul>
+<pre><code>.order:hover {
+    background-color: #1f7f7a;
+}</code></pre>
+<p><strong>언제 쓸까</strong> — 링크 · 버튼 · 카드처럼 누를 수 있는 것.</p>
+<figure><img src="img/07.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/07-hover/start.html</code> · 해 보기 <code>01_미션_버튼반응.html</code></p>
+<blockquote><strong>주의</strong> — 휴대전화에는 마우스가 없다. <strong>꼭 필요한 정보를 hover 에만 두지 않는다.</strong></blockquote>
+<hr>
+<h2>08. transform</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li><code>margin</code> · <code>width</code> 로 요소를 옮기거나 키우면 <strong>주변 요소까지 밀린다.</strong></li><li><code>transform</code> 은 원래 자리는 그대로 두고 <strong>보이는 모습만</strong> 바꾼다.</li></ul>
+<table><tr><th>함수</th><th>하는 일</th><th>예</th></tr><tr><td><code>translate()</code></td><td>이동</td><td><code>translateY(-8px)</code> — 위로 8px</td></tr><tr><td><code>scale()</code></td><td>크기 배수</td><td><code>scale(1.05)</code></td></tr><tr><td><code>rotate()</code></td><td>회전 (음수는 시계 반대 방향)</td><td><code>rotate(-4deg)</code></td></tr><tr><td><code>skew()</code></td><td>기울이기</td><td><code>skewX(20deg)</code></td></tr></table>
+<pre><code>.card:hover {
+    transform: translateY(-8px) scale(1.05);
+}</code></pre>
+<p><strong>언제 쓸까</strong> — 떠오르기 · 살짝 확대 · 도장처럼 기울이기.</p>
+<figure><img src="img/08.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/08-transform/start.html</code> · 해 보기 <code>02_고치기_한가지만되는변형.html</code></p>
+<blockquote><strong>주의</strong> — <code>transform</code> 을 두 줄로 나눠 쓰면 아래 줄만 남는다. 여러 개는 <strong>한 줄에 공백으로</strong>.</blockquote>
+<hr>
+<h2>09. transition</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>hover 로 값을 바꾸면 순간적으로 <strong>툭</strong> 바뀐다. 어색하다.</li></ul>
+<blockquote><strong>핵심</strong> — <code>transition</code> 은 값이 바뀌는 과정을 정한 시간 동안 이어서 보여 준다.</blockquote>
+<pre><code>.order {
+    background-color: #16324f;
+    transition: background-color 0.4s;
+}
+
+.order:hover {
+    background-color: #1f7f7a;
+}</code></pre>
+<table><tr><th>값</th><th>뜻</th></tr><tr><td><code>ease</code> (기본)</td><td>천천히 시작 → 빠르게 → 천천히 멈춤</td></tr><tr><td><code>linear</code></td><td>처음부터 끝까지 같은 속도</td></tr><tr><td><code>ease-in</code> · <code>ease-out</code></td><td>천천히 시작 · 천천히 끝</td></tr></table>
+<p><strong>언제 쓸까</strong> — hover · focus 처럼 <strong>값이 바뀌는 순간</strong>을 부드럽게.</p>
+<p><strong>직접 해 보기</strong> — <code>concepts/09-transition/start.html</code> (올릴 때와 뗄 때를 비교) · 해 보기 <code>03_고치기_뗄때만순간.html</code></p>
+<blockquote><strong>주의</strong> — <code>transition</code> 을 <code>:hover</code> 안에 쓰면 <strong>올릴 때만</strong> 부드럽고 뗄 때는 순간적으로 돌아온다. <strong>원래 규칙에</strong> 쓴다.</blockquote>
+<hr>
+<h2>10. @keyframes · animation</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li><code>transition</code> 은 값이 <strong>바뀌어야만</strong> 움직인다.</li><li>아무것도 안 해도 <strong>혼자 계속</strong> 움직이게 하려면 다른 방법이 필요하다.</li></ul>
+<pre><code>@keyframes blink {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.3;
+    }
+}
+
+.badge {
+    animation: blink 1s infinite alternate;
+}</code></pre>
+<table><tr><th>속성</th><th>뜻</th><th>예</th></tr><tr><td><code>animation-name</code></td><td>쓸 <code>@keyframes</code> 이름</td><td><code>blink</code></td></tr><tr><td><code>animation-duration</code></td><td>한 번 걸리는 시간</td><td><code>1s</code></td></tr><tr><td><code>animation-iteration-count</code></td><td>반복 횟수</td><td><code>3</code> · <code>infinite</code></td></tr><tr><td><code>animation-direction</code></td><td>방향</td><td><code>alternate</code> — 갔다가 돌아오기</td></tr></table>
+<p><strong>언제 쓸까</strong> — 로딩 표시 · 깜빡이는 배지처럼 <strong>스스로 반복</strong>하는 것.</p>
+<figure><img src="img/10.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/10-keyframes/start.html</code> · 해 보기 <code>04_미션_깜빡이는배지.html</code></p>
+<blockquote><strong>정리</strong> — <strong>transition 은 바뀔 때만, animation 은 혼자서.</strong> 메뉴판에는 계속 움직이는 요소가 없어서 animation 은 쓰지 않는다.</blockquote>
+<hr>
+<h2>11. CSS 중첩</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>한 부품을 꾸미다 보면 <code>.card</code>, <code>.card h3</code>, <code>.card p</code>, <code>.card:hover</code> 처럼 <strong>앞부분을 계속 반복</strong>한다.</li><li>예전에는 Sass 같은 도구를 설치해야 중첩할 수 있었다. 지금은 <strong>CSS 가 바로 읽는다.</strong></li></ul>
+<pre><code>.card {
+    padding: 16px;
+
+    h3 {
+        color: var(--main-color);
+    }
+
+    &amp;:hover {
+        background-color: #f6eef2;
+    }
+
+    &amp;.sold-out {
+        opacity: 0.5;
+    }
+}</code></pre>
+<table><tr><th>쓴 것</th><th>뜻</th></tr><tr><td><code>.card { h3 { } }</code></td><td><code>.card h3</code> (안쪽 후손)</td></tr><tr><td><code>.card { &amp;:hover { } }</code></td><td><code>.card:hover</code> — <code>&amp;</code> 는 바깥 선택자 자리</td></tr><tr><td><code>.card { &amp;.sold-out { } }</code></td><td><code>.card.sold-out</code> (두 class 를 다 가진 요소)</td></tr></table>
+<table><tr><th>기능</th><th>Sass</th><th>지금의 CSS</th></tr><tr><td>변수</td><td><code>$main-color</code></td><td><code>--main-color</code> · <code>var()</code></td></tr><tr><td>중첩</td><td>된다</td><td>된다</td></tr><tr><td>설치</td><td>변환 도구 필요</td><td>필요 없다</td></tr></table>
+<p><strong>언제 쓸까</strong> — 한 부품의 규칙을 <strong>한 덩어리로</strong> 묶어 읽기 쉽게.</p>
+<p><strong>직접 해 보기</strong> — <code>concepts/11-nesting/start.html</code> (규칙 다섯 개 → 한 덩어리) · 해 보기 <code>05_고치기_안흐려지는품절카드.html</code></p>
+<blockquote><strong>주의</strong> — <code>&amp; :hover</code> 처럼 <strong>공백</strong>을 넣으면 «안쪽 요소의 hover»가 된다. <code>&amp;:hover</code> 는 붙여 쓴다.</blockquote>
+<hr>
+<h2>12. :focus-visible · accent-color</h2>
+<p><strong>왜 필요할까</strong></p>
+<ul><li>마우스를 쓰기 어려운 사람은 <strong>Tab 키</strong>로 링크 · 입력 칸 · 버튼을 옮겨 다닌다.</li><li>지금 어디에 있는지 보여 주는 게 윤곽선(<code>outline</code>)이다.</li><li>예전 <code>:focus</code> 는 마우스로 눌러도 윤곽선이 생겨서, 많은 사이트가 <code>outline: none</code> 으로 <strong>지워 버렸다.</strong> 그러면 키보드 사용자는 길을 잃는다.</li></ul>
+<blockquote><strong>핵심</strong> — <code>:focus-visible</code> 은 키보드로 왔을 때처럼 <strong>보여 줄 필요가 있을 때만</strong> 고른다.</blockquote>
+<pre><code>a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #1f7f7a;
+    outline-offset: 2px;
+}
+
+input[type=&quot;radio&quot;] {
+    accent-color: #1f7f7a;
+}</code></pre>
+<ul><li><code>outline</code> 은 <code>border</code> 와 달리 자리를 차지하지 않아 주변을 밀지 않는다.</li><li>라디오 단추 · 체크 상자는 <code>color</code> 로 색이 안 바뀐다 → <code>accent-color</code>.</li></ul>
+<p><strong>언제 쓸까</strong> — 누를 수 있는 모든 요소. 윤곽선은 지우지 말고 <strong>더 잘 보이게</strong> 꾸민다.</p>
+<figure><img src="img/12.png"></figure>
+<p><strong>직접 해 보기</strong> — <code>concepts/12-focus-visible/start.html</code> 에서 마우스 없이 Tab 만 눌러 본다.</p>
+<hr>
+<h2>6장 과제 — 마우스 · 키보드 반응을 넣고 완성 점검</h2>
+<p><code>menu-site/css/style.css</code> 를 고친다. <strong><code>:hover</code> 는 따로 쓰지 않고 고를 요소 규칙 안에 중첩해서</strong> 쓴다.</p>
+<table><tr><th>어디</th><th>무엇</th></tr><tr><td>메뉴 막대 링크 <code>.main-nav a</code></td><td>hover 하면 밑줄</td></tr><tr><td>메뉴 한 줄 <code>.card</code></td><td>hover 하면 바탕 <code>#f6eef2</code> · <code>0.2s</code> 동안</td></tr><tr><td>품절 줄 <code>.card--sold-out</code></td><td>hover 해도 바탕 <code>transparent</code> · 기존 규칙 두 개를 이 안에 중첩해 옮긴다</td></tr><tr><td>배지 <code>.card__badge</code></td><td><code>rotate(-4deg)</code> — 도장처럼</td></tr><tr><td>주문 버튼 <code>.order-form button</code></td><td>hover 하면 배경 <code>--point-color</code> · <code>0.2s</code> 동안</td></tr><tr><td><code>a</code> · <code>button</code> · <code>input</code> · <code>select</code> · <code>textarea</code></td><td><code>:focus-visible</code> 일 때 <code>3px solid var(--point-color)</code> · 간격 <code>2px</code></td></tr><tr><td>라디오 단추</td><td><code>accent-color: var(--point-color)</code></td></tr></table>
+<details open><summary>힌트</summary>
+<ul><li>올릴 때만 천천히 바뀌면 → <code>transition</code> 을 어느 규칙에 썼는지</li><li>품절 줄도 바탕이 바뀌면 → <code>.card--sold-out</code> 이 <code>.card</code> 보다 뒤에 있는지</li><li>hover 가 안 들으면 → <code>&amp;</code> 와 <code>:hover</code> 사이에 공백이 없는지</li><li>마우스로 눌러도 윤곽선이 생기면 → <code>:focus</code> 대신 <code>:focus-visible</code> 인지</li></ul>
+</details>
+<h3>완성 점검 표</h3>
+<table><tr><th>확인할 것</th><th>확인하는 방법</th></tr><tr><td>두 페이지가 서로 이어진다</td><td>머리글 <code>메뉴</code> · <code>주문하기</code>, 소개 <code>주문하러 가기</code> 를 눌러 본다</td></tr><tr><td>폭마다 배치가 바뀐다</td><td>기기 모드 375 · 800 · 1200px</td></tr><tr><td>가로 스크롤이 없다</td><td>375px 에서 아래에 가로 스크롤 막대가 없는지</td></tr><tr><td>필수 칸을 비우면 제출되지 않는다</td><td>이름을 비우고 <code>주문하기</code></td></tr><tr><td>그림 설명이 있다</td><td>그림 경로를 잠시 틀리게 바꿔 <code>alt</code> 글이 보이는지 본 뒤 되돌린다</td></tr><tr><td>키보드로 쓸 수 있다</td><td>주문 페이지에서 Tab 만으로 이동하며 민트색 윤곽선이 보이는지</td></tr><tr><td>고른 라디오 단추가 보인다</td><td>받는 방법을 골라 동그라미가 민트색인지</td></tr><tr><td>움직임이 자연스럽다</td><td>메뉴 줄 · 메뉴 링크 · 주문 버튼에 올렸다가 뗀다</td></tr></table>
+<hr>
+<h1 class="chapter">마무리 — HTML · CSS 에서 배운 것</h1>
+<p>메뉴판의 각 부분은 지금까지 배운 내용 하나 이상으로 만들어졌다. 내 메뉴판에서 그 코드를 찾아 개발자 도구 <code>Elements</code> · <code>Styles</code> 로 다시 확인한다.</p>
+<table><tr><th>오늘</th><th>한 줄</th></tr><tr><td>viewport</td><td>휴대전화가 줄여 보이지 않게 — 늘 넣는다</td></tr><tr><td>상대 단위 · <code>max-width: 100%</code></td><td>넘치지 않게</td></tr><tr><td>미디어 쿼리</td><td>크게 바뀌는 배치</td></tr><tr><td>모바일 우선</td><td>좁은 화면이 기본, 넓은 화면은 덧붙이기</td></tr><tr><td>clamp()</td><td>조금씩 바뀌는 크기</td></tr><tr><td>:hover · transform · transition</td><td>반응하고, 밀지 않고, 부드럽게</td></tr><tr><td>@keyframes</td><td>혼자 반복하는 움직임</td></tr><tr><td>중첩</td><td>한 부품은 한 덩어리</td></tr><tr><td>:focus-visible</td><td>키보드 사용자도 길을 잃지 않게</td></tr></table>
+</body></html>

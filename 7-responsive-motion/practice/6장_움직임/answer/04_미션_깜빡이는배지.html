@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>깜빡이는 배지</title>
+    <style>
+        @keyframes blink {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0.3;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            color: white;
+            background-color: #d62828;
+            animation-name: blink;
+            animation-duration: 1s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+    </style>
+</head>
+<body>
+<h3>비빔밥 <span class="badge">NEW</span></h3>
+<p>이번 주에 새로 나온 메뉴이다.</p>
+</body>
+</html>

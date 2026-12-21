@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>innerHTML</title>
+</head>
+<body>
+  <h1>innerHTML</h1>
+  <ul id="menu">
+    <li>열무김치라떼</li>
+  </ul>
+  <p>innerHTML로 넣은 이름: <span id="by-html"></span></p>
+  <p>textContent로 넣은 이름: <span id="by-text"></span></p>
+  <script>
+    const $menu = document.querySelector('#menu');
+    // innerHTML은 요소 안의 HTML을 문자열로 읽는다.
+    console.log($menu.innerHTML);
+
+    // innerHTML에 문자열을 넣으면 브라우저가 HTML로 해석해 새 노드를 만든다.
+    // += 는 기존 내용을 문자열로 꺼냈다가 전부 다시 만든다.
+    // 그래서 기존 요소에 등록한 이벤트 핸들러와 입력 중이던 값이 사라진다.
+    $menu.innerHTML += '<li>우럭스무디</li>';
+
+    // 사용자가 입력한 글자라고 가정한다.
+    const userInput = '<b>홍길동</b>';
+    // innerHTML은 태그를 해석한다.
+    // <img src="x" onerror="…"> 같은 글자가 들어오면 onerror 안의 코드가 실행된다. (XSS)
+    document.querySelector('#by-html').innerHTML = userInput;
+    // textContent는 태그를 해석하지 않고 글자 그대로 보여 준다.
+    document.querySelector('#by-text').textContent = userInput;
+  </script>
+</body>
+</html>

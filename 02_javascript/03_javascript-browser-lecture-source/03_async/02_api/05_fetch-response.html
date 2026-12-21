@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>fetch 응답 확인</title>
+</head>
+<body>
+<h3>GET /api/menus/1</h3>
+<p id="ok-result">불러오는 중...</p>
+<h3>GET /api/menus/99</h3>
+<p id="error-result">불러오는 중...</p>
+<script>
+  /* fetch 응답 확인하기 (실습 API를 켠 뒤 Live Server로 연다) */
+  const API = 'http://localhost:8080';
+
+  async function show(path, target) {
+    try {
+      await showResponse(path, target);
+    } catch (e) {
+      // 서버가 꺼져 있으면 응답 자체가 없어 fetch가 실패한다. (2-5에서 자세히 다룬다)
+      target.textContent = `요청 실패: ${e.message}`;
+    }
+  }
+
+  async function showResponse(path, target) {
+    const response = await fetch(API + path);
+    // fetch는 404·500 응답에서도 실패하지 않는다. 성공 여부는 response.ok로 직접 확인한다.
+    // ok는 status가 200~299이면 true이다.
+    const data = await response.json();   // 본문(JSON)을 객체로 바꾼다. 이것도 Promise를 돌려준다.
+    if (response.ok) {
+      target.textContent = `status ${response.status}, ok ${response.ok} → ${data.menuName} ${data.menuPrice.toLocaleString()}원`;
+    } else {
+      // 실습 API는 오류일 때 { status, message } 모양의 본문을 보낸다.
+      target.textContent = `status ${response.status}, ok ${response.ok} → ${data.message}`;
+    }
+  }
+
+  show('/api/menus/1', document.querySelector('#ok-result'));
+  show('/api/menus/99', document.querySelector('#error-result'));
+</script>
+</body>
+</html>

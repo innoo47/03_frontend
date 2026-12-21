@@ -14,6 +14,24 @@
             border: 1px solid #dddddd;
         }
 
+        .list {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .list {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
         /* 1. .list를 그리드 컨테이너로 만들고 간격을 16px로 한다. */
 
         /* 2. .list의 기본 열을 1fr 하나로 정한다. */

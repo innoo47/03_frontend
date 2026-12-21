@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>render list</title>
+    <style>
+      .sold-out { color: #999999; text-decoration: line-through; }
+    </style>
+</head>
+<body>
+  <h1>메뉴판</h1>
+  <p id="count"></p>
+  <ul id="menu-list"></ul>
+  <script>
+    // 화면에 그릴 데이터. 나중에는 서버에서 받아 온다.
+    const menus = [
+      { menuCode: 1, menuName: '열무김치라떼', menuPrice: 4500, orderableStatus: 'Y' },
+      { menuCode: 5, menuName: '앙버터김치찜', menuPrice: 13000, orderableStatus: 'N' },
+      { menuCode: 8, menuName: '한우딸기국밥', menuPrice: 20000, orderableStatus: 'Y' },
+      { menuCode: 9, menuName: '홍어마카롱', menuPrice: 9000, orderableStatus: 'Y' },
+    ];
+
+    // 메뉴 객체 하나로 li 요소 하나를 만들어 돌려준다.
+    function createMenuItem(menu) {
+      const $li = document.createElement('li');
+      $li.dataset.code = menu.menuCode;
+
+      const $name = document.createElement('strong');
+      $name.textContent = menu.menuName;
+      const $price = document.createElement('span');
+      $price.textContent = ` ${menu.menuPrice.toLocaleString()}원`;
+      $li.append($name, $price);
+
+      if (menu.orderableStatus === 'N') {
+        $li.classList.add('sold-out');
+      }
+      return $li;
+    }
+
+    // 배열 전체를 목록으로 그린다.
+    // 자식을 모두 바꾸므로 여러 번 불러도 목록이 겹치지 않는다.
+    function render(list) {
+      const $list = document.querySelector('#menu-list');
+      $list.replaceChildren(...list.map(createMenuItem));
+      document.querySelector('#count').textContent = `메뉴 ${list.length}개`;
+    }
+
+    render(menus);
+  </script>
+</body>
+</html>

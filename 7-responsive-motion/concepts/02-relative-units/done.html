@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상대 단위</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        .wrap {
+            max-width: 800px;
+            padding: 16px;
+            border: 2px dashed #999999;
+        }
+
+        .bar {
+            margin-bottom: 8px;
+            padding: 8px;
+            background-color: #f6eef2;
+        }
+
+        .px {
+            width: 300px;
+        }
+
+        .percent {
+            width: 50%;
+        }
+
+        .vw {
+            width: 50vw;
+        }
+
+        img {
+            width: 900px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="bar px">300px</div>
+        <div class="bar percent">50%</div>
+        <div class="bar vw">50vw</div>
+        <img src="photo.png" alt="가게 사진">
+    </div>
+</body>
+</html>

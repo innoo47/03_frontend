@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>location, history, navigator</title>
+</head>
+<body>
+  <h1>location, history, navigator</h1>
+  <button id="back">뒤로 가기</button>
+  <button id="search">?category=4로 이동</button>
+  <pre id="result"></pre>
+  <script>
+    // location은 지금 페이지의 주소이다. 브라우저 주소 창의 값과 같다.
+    console.log(location.href);
+    console.log(location.protocol, location.pathname, location.search);
+
+    // URL 객체는 주소 문자열을 부분으로 나눈다. searchParams는 ? 뒤의 값을 이름으로 꺼낸다.
+    const url = new URL('http://localhost:5500/menu.html?category=4&page=2');
+    const lines = [
+      `protocol: ${url.protocol}`,
+      `host: ${url.host}`,
+      `pathname: ${url.pathname}`,
+      `search: ${url.search}`,
+      `category: ${url.searchParams.get('category')}`,
+      `page: ${Number(url.searchParams.get('page'))}`,
+      `sort: ${url.searchParams.get('sort')}`,
+    ];
+    // 지금 페이지 주소의 ? 뒤 값은 new URLSearchParams(location.search)로 읽는다.
+    const params = new URLSearchParams(location.search);
+    lines.push(`지금 페이지의 category: ${params.get('category')}`);
+    document.querySelector('#result').textContent = lines.join('\n');
+
+    // location.search에 값을 넣으면 그 주소로 이동한다. (페이지를 새로 연다)
+    document.querySelector('#search').addEventListener('click', () => {
+      location.search = '?category=4';
+    });
+
+    // history는 방문 기록이다. back()은 브라우저의 뒤로 가기 버튼과 같다.
+    document.querySelector('#back').addEventListener('click', () => history.back());
+
+    // navigator는 브라우저 정보이다. 브라우저 종류를 userAgent로 판별하지 말고 기능이 있는지 확인한다.
+    console.log(navigator.language, navigator.onLine);
+    console.log('localStorage 기능', 'localStorage' in window);
+  </script>
+</body>
+</html>
