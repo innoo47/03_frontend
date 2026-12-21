@@ -8,7 +8,10 @@ const shake = '6000';     // 생갈치쉐이크
 console.log(`문자열 그대로 더하면: ${latte + smoothie + shake}`);
 
 // TODO: 세 값을 숫자로 바꿔 더한 값을 total 변수에 담는다.
-
+const total = Number(latte) + Number(smoothie) + Number(shake);
 
 // TODO: 합계와 합계의 자료형을 기대 출력처럼 출력한다.
+console.log(`숫자로 바꿔 더하면: ${total}`);
+console.log(`합계의 자료형: ${typeof(total)}`);
+
 

@@ -5,12 +5,16 @@ console.log(Number('10'));
 console.log(Number('10.01'));
 console.log(Number(true));
 console.log(Number(false));
+console.log('');
+
 
 // 2. parseInt, parseFloat 함수 이용
 console.log(parseInt('10'));
 console.log(parseInt('10.01'));
 console.log(parseFloat('10'));
 console.log(parseFloat('10.01'));
+console.log('');
+
 
 // 3. + 단항 산술 연산자 이용 - 암묵적 변환 챕터에서 확인함
 
@@ -19,6 +23,16 @@ console.log('10' * 1);
 console.log('10.01' * 1);
 console.log(true * 1);
 console.log(false * 1);
+console.log('');
+
+
+// 비교
+console.log(Number('10A'));
+console.log(parseInt('10A'));
+console.log(parseInt('A10'));
+console.log(parseFloat('10A'));
+
+
 
 
 

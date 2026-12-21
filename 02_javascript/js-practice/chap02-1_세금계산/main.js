@@ -2,6 +2,9 @@
 // withTax 함수를 선언한다. (매개변수: 가격, 세율 / 세율을 넘기지 않으면 0.1)
 
 // TODO: withTax 함수를 작성한다.
+function withTax(price, taxRate = 0.1) {
+    return price + (price * taxRate);
+}
 
 
 // 아래 코드는 고치지 않는다.

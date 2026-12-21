@@ -9,6 +9,8 @@ console.log(7 / 2);     // 정수끼리 나누어도 소수점 아래가 남는�
 console.log(7 % 2);
 console.log(2 ** 3);    // 거듭제곱 연산자
 console.log(10 / 0);    // 0으로 나누어도 오류가 나지 않고 Infinity가 된다.
+console.log('');
+
 
 // 대입 연산자와 증감 연산자
 let count = 10;
@@ -16,6 +18,7 @@ count += 5;
 console.log(count);
 count++;
 console.log(count);
+console.log('');
 
 // 삼항 연산자
 const age = 20;

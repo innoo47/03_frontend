@@ -11,6 +11,8 @@ console.log(Boolean(null));         //false
 console.log(Boolean(undefined));    //false
 console.log(Boolean({}));           //true
 console.log(Boolean([]));           //true
+console.log('');
+
 
 // 2. ! 부정 논리 연산자를 두 번 사용하는 방법
 console.log(!!'JavaScript'); //true

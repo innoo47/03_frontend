@@ -20,3 +20,5 @@ function hello(name) {
 const hi = function (name) {
     return `${name}님 안녕~`;
 };
+
+console.log(hi('유관순'));
