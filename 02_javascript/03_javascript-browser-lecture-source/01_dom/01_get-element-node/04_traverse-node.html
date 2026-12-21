@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>traverse node</title>
+</head>
+<body>
+  <h1>노드 탐색</h1>
+  <ul id="menu">
+    <li>열무김치라떼 <button class="pick">고르기</button></li>
+    <li>우럭스무디 <button class="pick">고르기</button></li>
+    <li>생갈치쉐이크 <button class="pick">고르기</button></li>
+  </ul>
+  <pre id="result"></pre>
+  <script>
+    const $menu = document.querySelector('#menu');
+    const lines = [];
+
+    // childNodes는 줄바꿈과 공백으로 생긴 텍스트 노드까지 담는다.
+    lines.push(`childNodes: ${$menu.childNodes.length}개`);
+    // children은 요소 노드만 담는다.
+    lines.push(`children: ${$menu.children.length}개`);
+    // nodeType은 노드의 종류이다. (요소 1, 텍스트 3)
+    lines.push(`nodeType: ul은 ${$menu.nodeType}, 첫 자식 노드는 ${$menu.firstChild.nodeType}`);
+
+    // 첫째·마지막 요소 자식과 다음 형제 요소
+    const $first = $menu.firstElementChild;
+    lines.push(`첫 li의 다음 형제: ${$first.nextElementSibling.firstChild.textContent.trim()}`);
+    lines.push(`마지막 li: ${$menu.lastElementChild.firstChild.textContent.trim()}`);
+
+    // parentElement는 부모 요소, closest는 자신부터 위로 올라가며 선택자에 맞는 첫 요소를 찾는다.
+    const $button = document.querySelectorAll('.pick')[1];
+    lines.push(`두 번째 버튼의 부모: ${$button.parentElement.tagName}`);
+    lines.push(`두 번째 버튼에서 가장 가까운 ul: #${$button.closest('ul').id}`);
+    // 맞는 조상이 없으면 null을 돌려준다.
+    lines.push(`가장 가까운 table: ${$button.closest('table')}`);
+
+    // textContent는 자손의 글자를 모두 이어 붙인 값이다.
+    lines.push(`첫 li의 textContent: ${$first.textContent}`);
+
+    // textContent에 값을 넣으면 안의 내용이 그 글자 하나로 바뀐다.
+    document.querySelector('#result').textContent = lines.join('\n');
+  </script>
+</body>
+</html>

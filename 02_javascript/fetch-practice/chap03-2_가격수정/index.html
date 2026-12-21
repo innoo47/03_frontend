@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가격 수정</title>
+    <style>
+        body { margin: 24px; font-family: sans-serif; }
+        #message { min-height: 24px; color: #1e7e34; }
+        #message.error { color: #b3261e; }
+        #menu-list li { padding: 2px 0; }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h2>가격 수정</h2>
+<!-- 서버의 400 메시지를 확인하려고 입력 칸에 최솟값·필수 제한을 두지 않았다. -->
+<form id="price-form">
+    <input id="menu-code" type="number" placeholder="메뉴 코드">
+    <input id="new-price" type="number" placeholder="새 가격">
+    <button>수정</button>
+</form>
+<p id="message"></p>
+<h3>메뉴 목록</h3>
+<ul id="menu-list"></ul>
+</body>
+</html>

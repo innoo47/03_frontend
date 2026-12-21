@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로딩과 오류 표시</title>
+    <style>
+        .error { color: crimson; }
+    </style>
+</head>
+<body>
+<h3>카테고리 목록</h3>
+<button id="reload">다시 불러오기</button>
+<p id="message"></p>
+<ul id="category-list"></ul>
+<script>
+  /* 로딩 표시, 응답 오류와 네트워크 오류 구분하기 (실습 API를 켠 뒤 Live Server로 연다) */
+  const API = 'http://localhost:8080';
+  const reloadButton = document.querySelector('#reload');
+  const message = document.querySelector('#message');
+  const list = document.querySelector('#category-list');
+
+  async function loadCategories() {
+    message.textContent = '불러오는 중...';
+    message.classList.remove('error');
+    reloadButton.disabled = true;   // 응답을 기다리는 동안 같은 요청을 또 보내지 않게 한다.
+    try {
+      const response = await fetch(`${API}/api/categories`);
+      if (!response.ok) {
+        // 서버가 응답은 했지만 오류이다. (404, 500 등)
+        const error = await response.json();
+        throw new Error(error.message);
+      }
+      const categories = await response.json();
+      list.replaceChildren(...categories.map(c => {
+        const li = document.createElement('li');
+        li.textContent = `${c.categoryCode}. ${c.categoryName}`;
+        return li;
+      }));
+      message.textContent = `카테고리 ${categories.length}개`;
+    } catch (e) {
+      // 서버가 꺼져 있으면 응답 자체가 없어 fetch가 TypeError로 실패한다.
+      message.textContent = e instanceof TypeError ? '서버에 연결할 수 없습니다.' : e.message;
+      message.classList.add('error');
+    } finally {
+      reloadButton.disabled = false;   // 성공하든 실패하든 버튼을 다시 누를 수 있게 한다.
+    }
+  }
+
+  reloadButton.addEventListener('click', loadCategories);
+  loadCategories();
+</script>
+</body>
+</html>

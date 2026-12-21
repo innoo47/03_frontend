@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메뉴 목록</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        #menu-list { list-style: none; padding: 0; width: 360px; }
+        #menu-list li {
+            display: flex;
+            gap: 8px;
+            padding: 8px 12px;
+            border-bottom: 1px solid #dddddd;
+        }
+        #menu-list .name { flex-grow: 1; }
+        #menu-list .sold-out { color: #999999; }
+        #menu-list em { color: crimson; font-style: normal; }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h1>메뉴판</h1>
+<p id="count"></p>
+<ul id="menu-list"></ul>
+</body>
+</html>

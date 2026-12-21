@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>create element</title>
+</head>
+<body>
+  <h1>요소 만들고 넣기</h1>
+  <ul id="menu">
+    <li>우럭스무디</li>
+  </ul>
+  <script>
+    const $menu = document.querySelector('#menu');
+
+    // 1. createElement로 요소 노드를 만든다. 아직 DOM에 붙지 않아 화면에 보이지 않는다.
+    const $li = document.createElement('li');
+    // 2. textContent로 글자를 넣는다.
+    $li.textContent = '생갈치쉐이크';
+    // 3. append는 마지막 자식 자리에 넣는다.
+    $menu.append($li);
+
+    // prepend는 첫 자식 자리에 넣는다.
+    const $first = document.createElement('li');
+    $first.textContent = '열무김치라떼';
+    $menu.prepend($first);
+
+    // before와 after는 요소의 앞과 뒤, 즉 형제 자리에 넣는다.
+    const $title = document.createElement('h2');
+    $title.textContent = '음료';
+    $menu.before($title);
+
+    const $note = document.createElement('p');
+    $note.textContent = '모든 음료는 포장할 수 있다.';
+    $menu.after($note);
+
+    // 이미 DOM에 있는 요소를 다시 넣으면 복사되지 않고 그 자리로 옮겨진다.
+    // 첫 자식(열무김치라떼)이 마지막 자리로 옮겨진다.
+    $menu.append($menu.firstElementChild);
+
+    // append와 prepend는 노드 여러 개와 문자열도 받는다. 문자열은 텍스트 노드가 된다.
+    $note.append(' (', '컵 포함', ')');
+  </script>
+</body>
+</html>

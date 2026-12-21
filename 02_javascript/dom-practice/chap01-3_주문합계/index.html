@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주문 합계</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { border-collapse: collapse; }
+        th, td { padding: 6px 14px; border: 1px solid #cccccc; }
+        td:nth-child(n+2) { text-align: right; }
+        thead, tfoot { background: #f2f2f2; }
+        tr.big { background: #fff3cd; }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h1>주문 합계</h1>
+<table id="order">
+    <thead>
+    <tr><th>메뉴</th><th>단가</th><th>수량</th><th>금액</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>열무김치라떼</td><td>4500</td><td>2</td><td class="amount"></td></tr>
+    <tr><td>민트미역국</td><td>15000</td><td>2</td><td class="amount"></td></tr>
+    <tr><td>홍어마카롱</td><td>9000</td><td>1</td><td class="amount"></td></tr>
+    <tr><td>날치알스크류바</td><td>2000</td><td>3</td><td class="amount"></td></tr>
+    </tbody>
+    <tfoot>
+    <tr><th>합계</th><td></td><td id="total-count"></td><td id="total-amount"></td></tr>
+    </tfoot>
+</table>
+</body>
+</html>

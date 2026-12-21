@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>setInterval</title>
+</head>
+<body>
+  <h1>setInterval과 clearInterval</h1>
+  <p>남은 시간: <strong id="left">5</strong>초</p>
+  <button id="start">시작</button>
+  <script>
+    const $left = document.querySelector('#left');
+    const $start = document.querySelector('#start');
+
+    $start.addEventListener('click', () => {
+      let left = 5;
+      $left.textContent = left;
+      $start.disabled = true; // 타이머가 둘이 되지 않게 버튼을 막는다.
+
+      // setInterval(콜백, 밀리초)은 밀리초마다 콜백을 반복해서 실행하고, 타이머 id를 돌려준다.
+      const intervalId = setInterval(() => {
+        left--;
+        $left.textContent = left;
+
+        if (left === 0) {
+          // clearInterval(타이머 id)로 반복을 멈춘다. 멈추지 않으면 계속 실행된다.
+          clearInterval(intervalId);
+          $start.disabled = false;
+          console.log('끝');
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

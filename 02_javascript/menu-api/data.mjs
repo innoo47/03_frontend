@@ -1,0 +1,40 @@
+// 실습 API의 처음 데이터. 데이터베이스 수업 menudb의 카테고리·메뉴와 같다.
+// 서버를 다시 켜면 이 값으로 돌아간다.
+export const categories = [
+  { categoryCode: 1, categoryName: "식사", refCategoryCode: null },
+  { categoryCode: 2, categoryName: "음료", refCategoryCode: null },
+  { categoryCode: 3, categoryName: "디저트", refCategoryCode: null },
+  { categoryCode: 4, categoryName: "한식", refCategoryCode: 1 },
+  { categoryCode: 5, categoryName: "중식", refCategoryCode: 1 },
+  { categoryCode: 6, categoryName: "일식", refCategoryCode: 1 },
+  { categoryCode: 7, categoryName: "퓨전", refCategoryCode: 1 },
+  { categoryCode: 8, categoryName: "커피", refCategoryCode: 2 },
+  { categoryCode: 9, categoryName: "쥬스", refCategoryCode: 2 },
+  { categoryCode: 10, categoryName: "기타", refCategoryCode: 2 },
+  { categoryCode: 11, categoryName: "동양", refCategoryCode: 3 },
+  { categoryCode: 12, categoryName: "서양", refCategoryCode: 3 },
+];
+
+export const menus = [
+  { menuCode: 1, menuName: "열무김치라떼", menuPrice: 4500, categoryCode: 8, orderableStatus: "Y" },
+  { menuCode: 2, menuName: "우럭스무디", menuPrice: 5000, categoryCode: 10, orderableStatus: "Y" },
+  { menuCode: 3, menuName: "생갈치쉐이크", menuPrice: 6000, categoryCode: 10, orderableStatus: "Y" },
+  { menuCode: 4, menuName: "갈릭미역파르페", menuPrice: 7000, categoryCode: 10, orderableStatus: "Y" },
+  { menuCode: 5, menuName: "앙버터김치찜", menuPrice: 13000, categoryCode: 4, orderableStatus: "N" },
+  { menuCode: 6, menuName: "생마늘샐러드", menuPrice: 12000, categoryCode: 4, orderableStatus: "Y" },
+  { menuCode: 7, menuName: "민트미역국", menuPrice: 15000, categoryCode: 4, orderableStatus: "Y" },
+  { menuCode: 8, menuName: "한우딸기국밥", menuPrice: 20000, categoryCode: 4, orderableStatus: "Y" },
+  { menuCode: 9, menuName: "홍어마카롱", menuPrice: 9000, categoryCode: 12, orderableStatus: "Y" },
+  { menuCode: 10, menuName: "코다리마늘빵", menuPrice: 7000, categoryCode: 12, orderableStatus: "N" },
+  { menuCode: 11, menuName: "정어리빙수", menuPrice: 10000, categoryCode: 10, orderableStatus: "Y" },
+  { menuCode: 12, menuName: "날치알스크류바", menuPrice: 2000, categoryCode: 10, orderableStatus: "Y" },
+  { menuCode: 13, menuName: "직화구이젤라또", menuPrice: 8000, categoryCode: 12, orderableStatus: "Y" },
+  { menuCode: 14, menuName: "과메기커틀릿", menuPrice: 13000, categoryCode: 6, orderableStatus: "Y" },
+  { menuCode: 15, menuName: "죽방멸치튀김우동", menuPrice: 11000, categoryCode: 6, orderableStatus: "N" },
+  { menuCode: 16, menuName: "흑마늘아메리카노", menuPrice: 9000, categoryCode: 8, orderableStatus: "Y" },
+  { menuCode: 17, menuName: "아이스가리비관자육수", menuPrice: 6000, categoryCode: 10, orderableStatus: "Y" },
+  { menuCode: 18, menuName: "붕어빵초밥", menuPrice: 35000, categoryCode: 6, orderableStatus: "Y" },
+  { menuCode: 19, menuName: "까나리코코넛쥬스", menuPrice: 9000, categoryCode: 9, orderableStatus: "Y" },
+  { menuCode: 20, menuName: "마라깐쇼한라봉", menuPrice: 22000, categoryCode: 5, orderableStatus: "N" },
+  { menuCode: 21, menuName: "돌미나리백설기", menuPrice: 5000, categoryCode: 11, orderableStatus: "Y" },
+];

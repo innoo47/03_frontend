@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>debounce</title>
+</head>
+<body>
+  <h1>입력이 멈춘 뒤 한 번만 처리하기</h1>
+  <input type="text" id="keyword" placeholder="메뉴 이름을 입력한다">
+  <p>input 이벤트: <strong id="input-count">0</strong>번</p>
+  <p>실제 처리: <strong id="run-count">0</strong>번</p>
+  <p id="last"></p>
+  <script>
+    const $keyword = document.querySelector('#keyword');
+    let inputCount = 0;
+    let runCount = 0;
+    let timerId = null;
+
+    // 검색처럼 무거운 일이라고 가정한다.
+    function search(word) {
+      runCount++;
+      document.querySelector('#run-count').textContent = runCount;
+      document.querySelector('#last').textContent = `마지막으로 처리한 검색어: ${word}`;
+    }
+
+    $keyword.addEventListener('input', e => {
+      inputCount++;
+      document.querySelector('#input-count').textContent = inputCount;
+
+      // 앞에서 예약한 처리를 취소하고 300ms 뒤로 다시 예약한다.
+      // 입력이 300ms 동안 멈춰야 예약이 살아남아 한 번 실행된다.
+      clearTimeout(timerId);
+      const word = e.target.value;
+      timerId = setTimeout(() => search(word), 300);
+    });
+  </script>
+</body>
+</html>

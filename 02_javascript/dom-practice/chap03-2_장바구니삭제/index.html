@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장바구니</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        #cart { list-style: none; padding: 0; width: 320px; }
+        #cart li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid #dddddd;
+        }
+        .remove { color: crimson; background: white; border: 1px solid crimson; border-radius: 4px; }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h1>장바구니</h1>
+<p id="count">담은 메뉴 3개</p>
+<ul id="cart">
+    <li data-code="1"><span class="name">열무김치라떼</span><button type="button" class="remove"><span class="icon">✕</span> 삭제</button></li>
+    <li data-code="7"><span class="name">민트미역국</span><button type="button" class="remove"><span class="icon">✕</span> 삭제</button></li>
+    <li data-code="13"><span class="name">직화구이젤라또</span><button type="button" class="remove"><span class="icon">✕</span> 삭제</button></li>
+</ul>
+<button type="button" id="add">홍어마카롱 담기</button>
+</body>
+</html>

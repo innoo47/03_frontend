@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>live collection</title>
+    <style>
+      .red { color: red; }
+      .blue { color: blue; }
+    </style>
+</head>
+<body>
+  <h1>HTMLCollection과 NodeList</h1>
+  <h2>getElementsByClassName으로 찾은 목록</h2>
+  <ul id="live">
+    <li class="red">열무김치라떼</li>
+    <li class="red">우럭스무디</li>
+    <li class="red">생갈치쉐이크</li>
+    <li class="red">갈릭미역파르페</li>
+  </ul>
+  <h2>querySelectorAll로 찾은 목록</h2>
+  <ul id="static">
+    <li class="red">열무김치라떼</li>
+    <li class="red">우럭스무디</li>
+    <li class="red">생갈치쉐이크</li>
+    <li class="red">갈릭미역파르페</li>
+  </ul>
+  <p id="result"></p>
+  <script>
+    // getElementById는 id로 요소 하나를 찾는다.
+    // getElementsByClassName은 HTMLCollection을 돌려준다.
+    // HTMLCollection은 DOM이 바뀌면 내용이 바로 따라 바뀌는 live 객체이다.
+    const $liveItems = document.getElementById('live').getElementsByClassName('red');
+    for (let i = 0; i < $liveItems.length; i++) {
+      // 클래스를 바꾸는 순간 이 요소가 $liveItems에서 빠지고 뒤 요소가 한 칸씩 당겨진다.
+      // 그래서 i가 늘어나면 요소 하나를 건너뛴다.
+      $liveItems[i].className = 'blue';
+    }
+
+    // querySelectorAll은 찾은 순간의 요소를 담은 NodeList를 돌려준다.
+    // 이 NodeList는 DOM이 바뀌어도 내용이 그대로이다.
+    const $staticItems = document.querySelectorAll('#static .red');
+    for (const $item of $staticItems) {
+      $item.className = 'blue';
+    }
+
+    document.querySelector('#result').textContent =
+      `HTMLCollection에 남은 요소: ${$liveItems.length}개, NodeList의 요소: ${$staticItems.length}개`;
+  </script>
+</body>
+</html>

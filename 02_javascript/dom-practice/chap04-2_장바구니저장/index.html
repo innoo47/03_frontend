@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장바구니 저장</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        ul { padding: 0; list-style: none; width: 320px; }
+        li { display: flex; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid #dddddd; }
+        #total { font-weight: bold; }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h1>메뉴</h1>
+<ul id="menus">
+    <li data-code="1" data-name="열무김치라떼" data-price="4500">열무김치라떼 4,500원 <button type="button" class="add">담기</button></li>
+    <li data-code="2" data-name="우럭스무디" data-price="5000">우럭스무디 5,000원 <button type="button" class="add">담기</button></li>
+    <li data-code="9" data-name="홍어마카롱" data-price="9000">홍어마카롱 9,000원 <button type="button" class="add">담기</button></li>
+</ul>
+<h2>장바구니</h2>
+<ul id="cart"></ul>
+<p id="total">합계 0원</p>
+<button type="button" id="clear">비우기</button>
+</body>
+</html>

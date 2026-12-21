@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>PUT과 DELETE</title>
+    <style>
+        .error { color: crimson; }
+    </style>
+</head>
+<body>
+<h3>수정과 삭제 요청</h3>
+<ul id="log"></ul>
+<script>
+  /* PUT으로 수정하고 DELETE로 삭제한 뒤 목록 다시 불러오기 (실습 API를 켠 뒤 Live Server로 연다)
+   * 페이지를 새로 고치기 전에 실습 API를 껐다 켜야 같은 결과가 나온다. */
+  const API = 'http://localhost:8080';
+  const log = document.querySelector('#log');
+
+  function print(text, isError = false) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    if (isError) li.classList.add('error');
+    log.append(li);
+  }
+
+  // 요청 방법, 경로, 본문을 받아 요청을 보내는 함수
+  async function request(method, path, body) {
+    const options = { method };
+    if (body !== undefined) {
+      options.headers = { 'Content-Type': 'application/json' };
+      options.body = JSON.stringify(body);
+    }
+    const response = await fetch(API + path, options);
+    // 204는 본문이 없다. json()을 부르면 오류가 나므로 바로 끝낸다.
+    if (response.status === 204) return null;
+    const data = await response.json();
+    if (!response.ok) throw new Error(`${response.status} ${data.message}`);
+    return data;
+  }
+
+  async function run() {
+    try {
+      // 1. PUT은 메뉴 전체를 보낸다. 지금 값을 받아 가격만 바꾼 새 객체를 만든다.
+      const menu = await request('GET', '/api/menus/1');
+      const updated = await request('PUT', '/api/menus/1', { ...menu, menuPrice: 5000 });
+      print(`수정: ${updated.menuName} ${menu.menuPrice.toLocaleString()}원 → ${updated.menuPrice.toLocaleString()}원`);
+
+      // 2. DELETE는 본문 없이 204로 응답한다.
+      await request('DELETE', '/api/menus/21');
+      print('삭제: 21번 메뉴');
+
+      // 3. 같은 메뉴를 한 번 더 지우면 이미 없으므로 404이다.
+      await request('DELETE', '/api/menus/21');
+    } catch (e) {
+      print(`실패: ${e.message}`, true);
+    }
+
+    // 4. 요청이 끝나면 목록을 다시 불러와 서버의 지금 상태를 확인한다.
+    try {
+      const menus = await request('GET', '/api/menus');
+      print(`다시 불러온 메뉴: ${menus.length}개, 1번 가격 ${menus[0].menuPrice.toLocaleString()}원`);
+    } catch (e) {
+      print(`실패: ${e.message}`, true);
+    }
+  }
+
+  run();
+</script>
+</body>
+</html>

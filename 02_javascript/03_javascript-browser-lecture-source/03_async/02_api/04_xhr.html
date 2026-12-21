@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>XMLHttpRequest</title>
+</head>
+<body>
+<h3>XMLHttpRequest로 메뉴 받기</h3>
+<p id="result">불러오는 중...</p>
+<script>
+  /* XMLHttpRequest : fetch가 나오기 전에 쓰던 요청 방식이다. (실습 API를 켠 뒤 Live Server로 연다) */
+  const result = document.querySelector('#result');
+
+  const xhr = new XMLHttpRequest();
+  xhr.open('GET', 'http://localhost:8080/api/menus');   // 1. 요청을 준비한다.
+
+  // 2. 응답이 오면 할 일을 이벤트 핸들러로 등록한다.
+  xhr.addEventListener('load', () => {
+    if (xhr.status !== 200) {
+      result.textContent = `요청 실패: ${xhr.status}`;
+      return;
+    }
+    // 응답 본문은 문자열이므로 직접 JSON.parse로 바꾼다.
+    const menus = JSON.parse(xhr.responseText);
+    result.textContent = `메뉴 ${menus.length}개를 받았습니다. 첫 메뉴는 ${menus[0].menuName}입니다.`;
+  });
+  // 서버에 연결하지 못하면 error 이벤트가 따로 발생한다.
+  xhr.addEventListener('error', () => {
+    result.textContent = '서버에 연결할 수 없습니다.';
+  });
+
+  xhr.send();   // 3. 요청을 보낸다.
+</script>
+</body>
+</html>

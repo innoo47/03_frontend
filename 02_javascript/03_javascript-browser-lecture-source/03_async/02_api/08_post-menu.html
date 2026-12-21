@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>POST로 등록하기</title>
+    <style>
+        .error { color: crimson; }
+    </style>
+</head>
+<body>
+<h3>메뉴 등록 요청 두 번</h3>
+<ul id="log"></ul>
+<script>
+  /* POST 요청으로 메뉴 등록하기 (실습 API를 켠 뒤 Live Server로 연다)
+   * 페이지를 새로 고칠 때마다 메뉴가 하나씩 더 등록된다. 처음 상태로 돌리려면 실습 API를 껐다 켠다. */
+  const API = 'http://localhost:8080';
+  const log = document.querySelector('#log');
+
+  function print(text, isError = false) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    if (isError) li.classList.add('error');
+    log.append(li);
+  }
+
+  async function createMenu(menu) {
+    const response = await fetch(`${API}/api/menus`, {
+      method: 'POST',                                     // 요청 방법
+      headers: { 'Content-Type': 'application/json' },   // 본문이 JSON이라고 알린다.
+      body: JSON.stringify(menu),                         // 객체를 JSON 문자열로 바꿔 보낸다.
+    });
+    const data = await response.json();
+    // 값이 틀리면 실습 API는 400과 { status, message }를 돌려준다.
+    if (!response.ok) throw new Error(`${response.status} ${data.message}`);
+    return data;   // 201과 함께 받은 등록된 메뉴(메뉴 코드 포함)
+  }
+
+  async function run() {
+    try {
+      const created = await createMenu({ menuName: '한라봉에이드', menuPrice: 6000, categoryCode: 9, orderableStatus: 'Y' });
+      print(`등록 성공: ${created.menuCode}번 ${created.menuName} ${created.menuPrice.toLocaleString()}원`);
+    } catch (e) {
+      print(`등록 실패: ${e.message}`, true);
+    }
+
+    try {
+      // 가격이 음수라서 서버가 거절한다.
+      await createMenu({ menuName: '유자차', menuPrice: -500, categoryCode: 10, orderableStatus: 'Y' });
+      print('등록 성공');
+    } catch (e) {
+      print(`등록 실패: ${e.message}`, true);
+    }
+  }
+
+  run();
+</script>
+</body>
+</html>
