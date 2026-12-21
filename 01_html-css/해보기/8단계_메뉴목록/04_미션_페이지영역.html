@@ -9,14 +9,35 @@
             margin: 0;
         }
 
-        .head { background-color: #16324f; color: white; }
-        .side { background-color: #e6f4f6; }
-        .main { background-color: #fff3cd; }
-        .foot { background-color: #dddddd; }
+        .head { 
+            background-color: #16324f; 
+            color: white; 
+            grid-area: head;
+        }
+        .side { 
+            background-color: #e6f4f6;
+            grid-area: side;
+        }
+        .main { 
+            background-color: #fff3cd;
+            grid-area: main;
+        }
+        .foot { 
+            background-color: #dddddd; 
+            grid-area: foot;
+        }
 
         /* 1. 코드 주석이나 메모장에 3행 2열 표를 그리고 칸마다 영역 이름을 적는다. */
 
         /* 2. .page를 그리드 컨테이너로 만들고 열을 160px 1fr로 나눈다. */
+        .page {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            grid-template-areas: 
+                "head head"
+                "side main"
+                "foot foot";
+        }
 
         /* 3. .page의 영역 그림을 첫 줄 head head, 둘째 줄 side main, 셋째 줄 foot foot으로 적는다. */
 

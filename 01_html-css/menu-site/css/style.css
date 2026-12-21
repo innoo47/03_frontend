@@ -1,0 +1,303 @@
+:root {
+    
+    --paper-color: #ffffff;
+    --ink-color: #5a2341;
+    --muted-color: #7b4f67;
+    --line-color: #cebdc6;
+    --point-color: #1f7f7a;
+    --title-font: "Gowun Batang", "Batang", serif;
+    --body-font: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; 
+    
+    
+    * {
+        box-sizing: border-box;
+    }
+
+    img {
+        max-width: 100%;
+        display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+}
+
+body {
+    font-family: var(--body-font);
+    line-height: 1.6;
+    word-break: keep-all;
+    color: var(--ink_color);
+    background-color: var(--paper-color);
+    margin: 0;
+}
+
+a {
+    color: var(--point-color);
+    text-underline-offset: 4px;
+}
+
+h1, h2, h3 {
+    font-family: var(--title-font);
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 28px;
+    margin: 0, 0, 24px, 0;
+    padding-bottom: 8px;
+    border-bottom: 3px double var(--ink-color);
+}
+
+/* 헤더 메인 푸터 */
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    line-height: 8px;
+    gap: 24px;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 12px 20px;
+    border-bottom: 2px solid var(--ink-color);
+}
+
+main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 64px 20px;
+}
+
+main > section {
+    margin-top: 56px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 4px;
+}
+
+.main-nav a {
+    font-weight: bold;
+    color: var(--ink_color);
+    text-decoration: none;
+    display: inline-block;
+    padding: 10px 12px 10px 12px;
+}
+
+.site-footer {
+    font-size: 15px;
+    color: var(--muted-color);
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px 40px 20px;
+    border-top: 2px solid var(--ink-color);
+}
+
+/* 로고 */
+
+.logo {
+    font-size: 36px;
+    margin: 0;
+}
+
+.logo a {
+    color: var(--ink_color);
+    text-decoration: none;
+}
+
+/* 인트로 */
+
+.intro {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+}
+
+.intro h2 {
+    font-size: 36px;
+    margin-bottom: 16px;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.intro p {
+    font-size: 18px;
+    margin: 0 0 16px 0;
+}
+
+.intro a {
+    font-size: 18px;
+    font-weight: bold;
+    display: inline-block;
+    padding: 10px 0 10px 0;
+}
+
+.intro img {
+    width: 400px;
+    height: 300px;
+    object-fit: cover;
+    border: 2px solid var(--ink-color);
+}
+
+/* 카드 */
+
+.card {
+    display: grid;
+    grid-template-columns: repeat(1fr auto);
+    grid-template-areas: 
+            "card_name card_price"
+            "card_category card_badge";
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line-color);
+
+}
+
+.card_name {
+    grid-area: card_name;
+    font-size: 21px;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card_category {
+    grid-area: card_category;
+    font-size: 14px;
+    color: var(--muted-color);
+    margin: 0;
+}
+
+.card_price {
+    grid-area: card_price;
+    /* justify-self: end; */
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.card_badge {
+    grid-area: card_badge;
+    justify-self: end;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--point-color);
+    padding: 0 6px;
+    border: 2px solid var(--point-color);
+    border-radius: 3px;
+}
+
+.card--sold-out .card_name,
+.card--sold-out .card_price {
+    color: var(--muted-color);
+    text-decoration: line-through;
+}
+
+.card--sold-out .card__badge {
+    color: var(--ink-color);
+}
+
+.card--sold-out .card_badge {
+    border-color: var(--ink-color);
+}
+
+/* 영업 시간 */
+
+.hours {
+    width: 100%;
+    max-width: 420px;
+    object-fit: cover;
+}
+
+.hours th,
+.hours td {
+    padding: 10px 0 10px 0;
+    border-bottom: 1px dashed var(--line-color);
+}
+
+.hours th {
+    border-bottom: 2px solid var(--ink-color);
+}
+
+/* 주문하기 */
+
+.order-form {
+    max-width: 520px;
+}
+
+.order-form label {
+    font-weight: bold;
+}
+
+.order-form p {
+    margin: 0 0 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.order-form input,
+select,
+textarea {
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 2px solid var(--ink-color);
+    border-radius: 3px;
+}
+
+.order-form fieldset {
+    margin: 0 0 20px 0;
+    padding: 12px 16px 16px 16px;
+    border: 2px solid var(--ink-color);
+    border-radius: 3px;
+}
+
+.order-form fieldset label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: 20px;
+    gap: 8px;
+}
+
+.order-form input[type="number"] {
+    max-width: 120px;
+}
+
+.order-form input[type="radio"] {
+    width: 20px;
+    height: 20px;
+}
+
+.order-form button {
+    min-height: 48px;
+    padding: 12px 28px;
+    font-size: 17px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.order-form br {
+    display: none;
+}
+
+/* 메뉴리스트 */
+.menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 56px;
+}
+
+
+
+

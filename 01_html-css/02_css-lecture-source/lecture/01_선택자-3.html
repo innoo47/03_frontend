@@ -5,7 +5,7 @@
     <title>CSS 선택자3</title>
     <style>
         /* 일반 구조 선택자 */
-        #test1 :first-child {
+        /* #test1 :first-child {
             background: red;
         }
         #test1 :last-child {
@@ -16,9 +16,9 @@
         }
         #test1 :nth-last-child(4) {
             background: orange;
-        }
+        } */
         /* 형태 구조 선택자 */
-        #test2 :first-of-type {
+        /* #test2 :first-of-type {
             background: red;
         }
         #test2 :last-of-type {
@@ -29,18 +29,18 @@
         }
         #test2 :nth-last-of-type(4) {
             background: orange;
-        }
+        } */
         /* 부정 선택자 */
-        #test3 p:not(:nth-child(2n-1)) {
+        /* #test3 p:not(:nth-child(2n-1)) {
             background: orange;
-        }
+        } */
         /* 문자 선택자 */
-        #test4 p:first-letter {
+        /* #test4 p:first-letter {
             font-size: 2em;
         }
         #test4 p:first-line {
             background: coral;
-        }
+        } */
         /* 태그 뒤에 위치하는 공간을 선택 */
         #test4 p:after {
             content : "@@@ 태그 뒤에 추가 @@@";
@@ -98,6 +98,15 @@
 <div id="test4">
     <p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, m</p>
     <p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, m</p>
+</div>
+<div id="test5">
+    <p>테스트1</p>
+    <p>테스트2</p>
+    <p>테스트3</p>
+    <p>테스트4</p>
+    <p>테스트5</p>
+    <pre>테스트1</pre>
+    <pre>테스트2</pre>
 </div>
 </body>
 </html>

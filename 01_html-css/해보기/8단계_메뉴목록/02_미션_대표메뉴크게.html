@@ -14,6 +14,16 @@
             border: 1px solid #dddddd;
         }
 
+        .list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;    
+        }
+
+        .card:first-child {
+            grid-column: span 2;
+        }
+
         /* 1. .list를 그리드 컨테이너로 만들고 repeat()로 같은 폭의 열 3개를 만든다. */
 
         /* 2. .list의 행과 열 간격을 16px로 한다. */

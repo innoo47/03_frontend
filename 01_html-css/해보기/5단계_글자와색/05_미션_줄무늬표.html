@@ -16,8 +16,18 @@
         }
 
         /* 1. tbody의 짝수 번째 줄 배경색을 #f2f2f2로 하는 위치 선택자 규칙을 쓴다. */
+        tbody tr:nth-of-type(2n) {
+            background-color: #f2f2f2;
+        }
 
         /* 2. 링크에 마우스를 올리면 글자색이 #d62828이 되는 a:hover 규칙을 쓴다. */
+        a:hover {
+            color: #d62828;
+        }
+
+        tbody > tr > td:first-of-type {
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>

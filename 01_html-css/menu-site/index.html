@@ -4,48 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ohgiraffers 레스토랑</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>ohgiraffers 레스토랑</h1>
-    <img src="images/main.png" width="480" height="400">
-    <p>열무김치를 라떼에, 딸기를 국밥에 넣어 보는 퓨전식당 입니다.</p>
-    <p><a href="order.html">주문하러 가기</a></p>
-    <h2>메뉴</h2>
-    <p>
-        <ul>
-            <li>열무김치라떼 - 4,500원</li>
-            <li>흑마늘아메리카노 - 9,000원</li>
-            <li>우럭스무디 - 5,000원</li>
-            <li>까나리코코넛쥬스 - 9,000원</li>
-            <li>생마늘샐러드 - 12,000원</li>
-            <li>앙버터김치찜 - 13,000원 (품절)</li>
-            <li>한우딸기국밥 - 20,000원</li>
-            <li>홍어마카롱 - 9,000원</li>
-        </ul>
-    </p>
-    <h2>영업시간</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>요일</th>
-                <th>시간</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>평일</td>
-                <td>09:00 ~ 21:00</td>
-            </tr>
-            <tr>
-                <td>토요일</td>
-                <td>10:00 ~ 20:00</td>
-            </tr>
-            <tr>
-                <td>일요일</td>
-                <td>쉽니다</td>
-            </tr>
-        </tbody>
-    </table>
-
+    <header class="site-header">
+        <h1 class="logo"><a href="index.html">ohgiraffers 레스토랑</a></h1>
+        <nav class="main-nav" aria-label="주요 메뉴">
+            <a href="index.html">메뉴</a>
+            <a href="order.html">주문하기</a>
+        </nav>
+    </header>
+    <main>
+        <section class="intro">
+            <img src="images/main.png" width="480" height="400" alt="김치가 꽂힌 라떼, 국밥, 물고기 꼬리 마카롱, 코코넛">
+            <article class="intro_text">
+                <h2>열무김치를 라떼에 넣어 봤습니다.</h2>
+                <p>생각보다 괜찮았습니다. 그래서 홍어는 마카롱에, 딸기는 국밥에도 넣어 봤습니다.</p>
+                <p><a href="order.html">주문하러 가기</a></p>
+            </article>
+        </section>
+        <section>
+            <h2>메뉴</h2>
+            <div class="menu-list">
+                <article class="card">
+                    <span class="card_badge">인기</span>
+                    <h3 class="card_name">열무김치라떼</h3>
+                    <p class="card_category">커피</p>
+                    <p class="card_price">4,500원</p>
+                </article>
+                <article class="card">
+                    <h3 class="card_name">흑마늘아메리카노</h3>
+                    <p class="card_category">커피</p>
+                    <p class="card_price">9,000원</p>
+                </article>
+                <article class="card">
+                    <h3 class="card_name">우럭스무디</h3>
+                    <p class="card_category">기타</p>
+                    <p class="card_price">5,000원</p>
+                </article>
+                <article class="card">
+                    <h3 class="card_name">까나리코코넛쥬스</h3>
+                    <p class="card_category">쥬스</p>
+                    <p class="card_price">9,000원</p>
+                </article>
+                <article class="card">
+                    <h3 class="card_name">생마늘샐러드</h3>
+                    <p class="card_category">한식</p>
+                    <p class="card_price">12,000원</p>
+                </article>
+                <article class="card card--sold-out">
+                    <span class="card_badge">품절</span>
+                    <h3 class="card_name">앙버터김치찜</h3>
+                    <p class="card_category">한식</p>
+                    <p class="card_price">13,000원</p>
+                </article>
+                <article class="card">
+                    <span class="card_badge">인기</span>
+                    <h3 class="card_name">한우딸기국밥</h3>
+                    <p class="card_category">한식</p>
+                    <p class="card_price">20,000원</p>
+                </article>
+                <article class="card">
+                    <h3 class="card_name">홍어마카롱</h3>
+                    <p class="card_category">서양</p>
+                    <p class="card_price">9,000원</p>
+                </article>
+            </div>
+        </section>
+        <section>
+            <h2>영업시간</h2>
+            <table class="hours">
+                <thead>
+                    <tr>
+                        <th>요일</th>
+                        <th>시간</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>평일</td>
+                        <td>09:00 ~ 21:00</td>
+                    </tr>
+                    <tr>
+                        <td>토요일</td>
+                        <td>10:00 ~ 20:00</td>
+                    </tr>
+                    <tr>
+                        <td>일요일</td>
+                        <td>쉽니다</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>ohgiraffers 레스토랑 · 처음 보는 메뉴는 계산대에서 한 입 맛보기를 부탁하세요.</p>
+    </footer>
 </body>
 </html>
