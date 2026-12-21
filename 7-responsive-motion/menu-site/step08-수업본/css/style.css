@@ -1,0 +1,299 @@
+/* 색과 글꼴 */
+
+:root {
+    --paper-color: #ffffff;
+    --ink-color: #5a2341;
+    --muted-color: #7b4f67;
+    --line-color: #cebdc6;
+    --point-color: #1f7f7a;
+    --title-font: "Gowun Batang", "Batang", serif;
+    --body-font: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+/* 기본 스타일 정리 */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* 공통 */
+
+body {
+    margin: 0;
+    font-family: var(--body-font);
+    line-height: 1.6;
+    word-break: keep-all;
+    color: var(--ink-color);
+    background-color: var(--paper-color);
+}
+
+a {
+    color: var(--point-color);
+    text-underline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--title-font);
+    line-height: 1.25;
+}
+
+h2 {
+    margin: 0 0 24px;
+    padding-bottom: 8px;
+    font-size: 28px;
+    border-bottom: 3px double var(--ink-color);
+}
+
+main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+}
+
+main > section {
+    margin-top: 56px;
+}
+
+/* 머리글과 바닥글 */
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 12px;
+    border-bottom: 2px solid var(--ink-color);
+}
+
+.logo {
+    margin: 0;
+    font-size: 36px;
+}
+
+.logo a {
+    color: var(--ink-color);
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    gap: 4px;
+}
+
+.main-nav a {
+    display: inline-block;
+    padding: 10px 12px;
+    font-weight: bold;
+    color: var(--ink-color);
+    text-decoration: none;
+}
+
+.site-footer {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+    font-size: 15px;
+    color: var(--muted-color);
+    border-top: 2px solid var(--ink-color);
+}
+
+/* 소개 */
+.intro {
+    display: flex;
+    align-items: center;
+    gap: 48px
+}
+
+.intro img {
+    height: 300px;
+    width: 400px;
+    object-fit: cover;
+    border: 2px solid var(--ink-color);
+}
+
+.intro h2 {
+    margin-bottom: 16px;
+    padding-bottom: 0;
+    font-size: 36px;
+    border-bottom: none;
+}
+
+.intro p {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.intro a {
+    display: inline-block;
+    padding: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 메뉴: 점선으로 나눈 메뉴판 한 줄 */
+
+.card {
+    position: relative;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line-color);
+}
+
+.card__name {
+    margin: 0;
+    font-size: 21px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card p {
+    margin: 0;
+}
+
+.card__category {
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+.card__price {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.card__badge {
+    position: absolute;
+    top: 16px;
+    right: 0;
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--point-color);
+    border: 2px solid var(--point-color);
+    border-radius: 3px;
+}
+
+.card--sold-out .card__name,
+.card--sold-out .card__price {
+    color: var(--muted-color);
+    text-decoration: line-through;
+}
+
+.card--sold-out .card__badge {
+    color: var(--ink-color);
+    border-color: var(--ink-color);
+}
+
+/* 영업시간 */
+
+.hours {
+    width: 100%;
+    max-width: 420px;
+    border-collapse: collapse;
+}
+
+.hours th,
+.hours td {
+    padding: 10px 0;
+    text-align: left;
+    border-bottom: 1px dashed var(--line-color);
+}
+
+.hours th {
+    font-size: 14px;
+    color: var(--muted-color);
+    border-bottom: 2px solid var(--ink-color);
+}
+
+.hours th:last-child,
+.hours td:last-child {
+    text-align: right;
+}
+
+/* 주문 양식 */
+
+.order-form {
+    max-width: 520px;
+}
+
+.order-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 20px;
+}
+
+.order-form label {
+    font-weight: bold;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+    padding: 10px 12px;
+    font-size: 16px;
+    color: var(--ink-color);
+    border: 2px solid var(--ink-color);
+    border-radius: 3px;
+}
+
+.order-form fieldset {
+    margin: 0 0 20px;
+    padding: 12px 16px 16px;
+    border: 2px solid var(--ink-color);
+    border-radius: 3px;
+}
+
+.order-form fieldset label {
+    min-height: 44px;
+    margin-right: 20px;
+    font-weight: normal;
+}
+
+.order-form input[type="number"] {
+    max-width: 120px;
+}
+
+.order-form input[type="radio"] {
+    width: 20px;
+    height: 20px;
+}
+
+.order-form br {
+    display: none;
+}
+
+.order-form fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    
+}
+
+.order-form button {
+    min-height: 48px;
+    padding: 12px 28px;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--paper-color);
+    background-color: var(--ink-color);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 중첩</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        :root {
+            --main-color: #16324f;
+        }
+
+        .card {
+            margin-bottom: 12px;
+            padding: 16px;
+            border: 1px solid #dddddd;
+        }
+
+        .card h3 {
+            margin: 0;
+            color: var(--main-color);
+        }
+
+        .card p {
+            margin: 4px 0 0;
+        }
+
+        .card:hover {
+            background-color: #f6eef2;
+        }
+
+        .card.sold-out {
+            opacity: 0.5;
+        }
+
+        /* TODO: 위의 .card 규칙 다섯 개를 .card 하나 안에 중첩해 다시 쓴다 */
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3>떡볶이</h3>
+        <p>4,000원</p>
+    </div>
+    <div class="card sold-out">
+        <h3>순대</h3>
+        <p>품절</p>
+    </div>
+</body>
+</html>

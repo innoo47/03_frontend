@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 우선</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #222222;
+        }
+
+        /* 기본 = 좁은 화면 */
+        .site-header {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* 넓은 화면에서 «덧붙이는» 규칙 */
+        @media (min-width: 768px) {
+            .site-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .main-nav {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="logo">말랑 분식</h1>
+        <nav class="main-nav">
+            <a href="#">메뉴</a>
+            <a href="#">주문하기</a>
+            <a href="#">오시는 길</a>
+        </nav>
+    </header>
+</body>
+</html>

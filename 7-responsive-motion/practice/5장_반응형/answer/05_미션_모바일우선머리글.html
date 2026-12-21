@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 우선 머리글</title>
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .site-header {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            color: white;
+            background-color: #16324f;
+        }
+
+        .site-header a {
+            color: white;
+        }
+
+        @media (min-width: 768px) {
+            .site-header {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <h1>ohgiraffers 레스토랑</h1>
+    <a href="#">메뉴</a>
+    <a href="#">주문하기</a>
+</header>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>속도 곡선 비교</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: sans-serif;
+            color: #262626;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 22px;
+        }
+
+        .lead {
+            margin: 0 0 20px;
+            color: #737373;
+            font-size: 14px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 130px 64px 1fr;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .name {
+            font-family: monospace;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .name small {
+            display: block;
+            font-family: sans-serif;
+            font-weight: 400;
+            color: #737373;
+            margin-top: 2px;
+        }
+
+        svg {
+            width: 64px;
+            height: 64px;
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+        }
+
+        .track {
+            position: relative;
+            height: 36px;
+            border-radius: 18px;
+            background: #f5f5f5;
+        }
+
+        .ball {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #ff6000;
+            animation: move 1.6s infinite alternate;
+        }
+
+        /* 공이 트랙 끝까지 간다: 트랙 폭 - 공 폭 - 여백 */
+        @keyframes move {
+            from {
+                left: 4px;
+            }
+
+            to {
+                left: calc(100% - 32px);
+            }
+        }
+
+        .linear .ball { animation-timing-function: linear; }
+        .ease .ball { animation-timing-function: ease; }
+        .ease-in .ball { animation-timing-function: ease-in; }
+        .ease-out .ball { animation-timing-function: ease-out; }
+        .ease-in-out .ball { animation-timing-function: ease-in-out; }
+    </style>
+</head>
+<body>
+    <h1>같은 1.6초, 다른 속도 곡선</h1>
+    <p class="lead">곡선 그림: 가로 = 시간, 세로 = 얼마나 왔나. 가파른 곳은 빠르고, 완만한 곳은 느리다.</p>
+
+    <div class="row linear">
+        <div class="name">linear<small>같은 속도</small></div>
+        <svg viewBox="0 0 1 1"><path d="M0 1 C0 1 1 0 1 0" fill="none" stroke="#ff6000" stroke-width="0.05"/></svg>
+        <div class="track"><div class="ball"></div></div>
+    </div>
+    <div class="row ease">
+        <div class="name">ease<small>기본값</small></div>
+        <svg viewBox="0 0 1 1"><path d="M0 1 C0.25 0.9 0.25 0 1 0" fill="none" stroke="#ff6000" stroke-width="0.05"/></svg>
+        <div class="track"><div class="ball"></div></div>
+    </div>
+    <div class="row ease-in">
+        <div class="name">ease-in<small>천천히 출발</small></div>
+        <svg viewBox="0 0 1 1"><path d="M0 1 C0.42 1 1 0 1 0" fill="none" stroke="#ff6000" stroke-width="0.05"/></svg>
+        <div class="track"><div class="ball"></div></div>
+    </div>
+    <div class="row ease-out">
+        <div class="name">ease-out<small>천천히 도착</small></div>
+        <svg viewBox="0 0 1 1"><path d="M0 1 C0 1 0.58 0 1 0" fill="none" stroke="#ff6000" stroke-width="0.05"/></svg>
+        <div class="track"><div class="ball"></div></div>
+    </div>
+    <div class="row ease-in-out">
+        <div class="name">ease-in-out<small>천천히 · 천천히</small></div>
+        <svg viewBox="0 0 1 1"><path d="M0 1 C0.42 1 0.58 0 1 0" fill="none" stroke="#ff6000" stroke-width="0.05"/></svg>
+        <div class="track"><div class="ball"></div></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한 가지만 되는 변형</title>
+    <style>
+        .list {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+        }
+
+        .card {
+            width: 160px;
+            padding: 16px;
+            border: 1px solid #dddddd;
+            border-radius: 12px;
+            background-color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+<div class="list">
+    <div class="card">김치찌개</div>
+    <div class="card">비빔밥</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>6장. 움직임과 완성 점검</title>
+    <style>
+        :root {
+            --navy: #262626;
+            --teal: #ff6000;
+            --teal-soft: #fff1e8;
+            --rose: #737373;
+            --rose-soft: #f5f5f5;
+            --ink: #262626;
+            --mute: #737373;
+            --line: #e5e5e5;
+            --bg: #fafafa;
+        }
+
+        @page {
+            size: 1280px 720px;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+            color: var(--ink);
+        }
+
+        body {
+            counter-reset: slide;
+        }
+
+        .slide {
+            counter-increment: slide;
+            width: 1280px;
+            height: 720px;
+            padding: 64px 80px;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            background: #fff;
+        }
+
+        .slide::after {
+            content: counter(slide);
+            position: absolute;
+            right: 40px;
+            bottom: 28px;
+            font-size: 16px;
+            color: var(--mute);
+        }
+
+        .kicker {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--teal);
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            font-size: 52px;
+            line-height: 1.25;
+            margin: 0 0 28px;
+            color: var(--navy);
+        }
+
+        h2 {
+            font-size: 40px;
+            line-height: 1.3;
+            margin: 0 0 32px;
+            color: var(--navy);
+        }
+
+        p,
+        li {
+            font-size: 26px;
+            line-height: 1.6;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 1.2em;
+        }
+
+        li + li {
+            margin-top: 10px;
+        }
+
+        b {
+            color: var(--navy);
+        }
+
+        code {
+            font-family: Menlo, monospace;
+            font-size: 0.9em;
+            background: var(--bg);
+            padding: 2px 8px;
+            border-radius: 6px;
+            color: #c24a00;
+            white-space: nowrap;
+        }
+
+        .note {
+            font-size: 22px;
+            color: var(--mute);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 24px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--line);
+            padding: 14px 18px;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        th {
+            background: var(--bg);
+            color: var(--navy);
+        }
+
+        td.hl,
+        th.hl {
+            background: var(--teal-soft);
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* 표지 */
+        .cover {
+            background: var(--navy);
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .cover h1 {
+            color: #fff;
+            font-size: 56px;
+        }
+
+        .cover p {
+            color: #d4d4d4;
+        }
+
+        .cover img {
+            width: 100%;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        /* 큰 질문 */
+        .question {
+            display: grid;
+            place-content: center;
+            text-align: center;
+            background: var(--teal);
+        }
+
+        .question .q {
+            font-size: 30px;
+            color: #ffe0cc;
+            margin: 0 0 16px;
+        }
+
+        .question h2 {
+            color: #fff;
+            font-size: 60px;
+            margin: 0;
+        }
+
+        /* 흐름 그림 */
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .box {
+            border: 2px solid var(--navy);
+            border-radius: 14px;
+            padding: 18px 20px;
+            font-size: 23px;
+            line-height: 1.4;
+            text-align: center;
+            background: #fff;
+            flex: 1;
+        }
+
+        .box small {
+            display: block;
+            font-size: 18px;
+            color: var(--mute);
+            margin-top: 6px;
+        }
+
+        .box.teal {
+            border-color: var(--teal);
+            background: var(--teal-soft);
+        }
+
+        .box.rose {
+            border-color: var(--rose);
+            background: var(--rose-soft);
+        }
+
+        .arrow {
+            font-size: 30px;
+            color: var(--mute);
+            flex: none;
+        }
+
+        /* 두 방식 비교 */
+        .lane h3 {
+            font-size: 28px;
+            margin: 0 0 6px;
+        }
+
+        .lane .sub {
+            font-size: 20px;
+            color: var(--mute);
+            margin: 0 0 18px;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            gap: 12px;
+            align-items: start;
+            font-size: 22px;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .step i {
+            font-style: normal;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .lane.full i {
+            background: var(--rose);
+        }
+
+        .lane.data i {
+            background: var(--teal);
+        }
+
+        .mini {
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+
+        .mini .bar {
+            height: 22px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mini .row {
+            height: 26px;
+            margin: 8px 12px;
+            border-radius: 6px;
+            background: #eef1f4;
+        }
+
+        .mini .row.on {
+            background: var(--teal);
+        }
+
+        .mini.all .row {
+            background: var(--rose-soft);
+            outline: 2px dashed var(--rose);
+        }
+
+        .size {
+            margin-top: 14px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .lane.full .size {
+            color: var(--rose);
+        }
+
+        .lane.data .size {
+            color: var(--teal);
+        }
+
+        /* 계단 */
+        .stairs {
+            display: grid;
+            gap: 14px;
+        }
+
+        .stair {
+            display: grid;
+            grid-template-columns: 64px 300px 1fr;
+            align-items: center;
+            gap: 20px;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 22px;
+            font-size: 23px;
+        }
+
+        .stair .n {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--teal);
+        }
+
+        .stair b {
+            font-size: 26px;
+        }
+
+        pre {
+            margin: 0;
+            background: #262626;
+            color: #e6edf3;
+            border-radius: 14px;
+            padding: 22px 26px;
+            font-family: Menlo, monospace;
+            font-size: 21px;
+            line-height: 1.55;
+        }
+
+        pre .c {
+            color: #a3a3a3;
+        }
+
+        .steps6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .steps6 div {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            font-size: 21px;
+            line-height: 1.45;
+        }
+
+        .steps6 b {
+            display: block;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .chapters {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 40px;
+            font-size: 24px;
+        }
+
+        .chapters div {
+            padding: 10px 16px;
+            border-radius: 10px;
+            color: var(--mute);
+            background: var(--bg);
+        }
+
+        .chapters div.today {
+            color: #fff;
+            background: var(--teal);
+            font-weight: 700;
+        }
+
+        .photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .credit {
+            font-size: 13px;
+            color: var(--mute);
+            margin: 6px 0 0;
+        }
+
+        .stair .eg {
+            grid-column: 2 / 4;
+            font-size: 19px;
+            color: var(--mute);
+            margin-top: -6px;
+        }
+
+        .review {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .review div {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 22px;
+        }
+
+        .review h3 {
+            margin: 0 0 8px;
+            font-size: 24px;
+            color: var(--navy);
+        }
+
+        .review h3 span {
+            color: var(--teal);
+            margin-right: 8px;
+        }
+
+        .review p {
+            margin: 0;
+            font-size: 19px;
+            line-height: 1.55;
+        }
+
+        .review p + p {
+            margin-top: 6px;
+            color: var(--mute);
+        }
+
+        .shot {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            display: block;
+        }
+
+        pre + ul,
+        pre + p {
+            margin-top: 20px;
+        }
+        .steps { padding-left: 1.2em; margin: 0; }
+        .steps li { margin-bottom: 14px; }
+        .steps small { display: block; color: #737373; font-size: .8em; }
+        table.tight td, table.tight th { padding-top: 9px; padding-bottom: 9px; }
+    </style>
+</head>
+<body>
+    <section class="slide cover">
+        <div>
+            <p class="kicker" style="color:#ff6000">CSS 6장</p>
+            <h1>움직임과<br>완성 점검</h1>
+            <p>마우스와 키보드에 반응하게, 그리고 마무리</p>
+        </div>
+        <img src="../img/menu.png" alt="">
+    </section>
+
+    <section class="slide">
+        <p class="kicker">이번 장에서 쓰는 것</p>
+        <h2>반응하고, 부드럽게, 누구나 쓸 수 있게</h2>
+        <table>
+            <tr><th>쓰는 것</th><th>한 줄</th></tr>
+            <tr><td>07 · 08 · 09. <code>:hover</code> · <code>transform</code> · <code>transition</code></td><td>반응하고, 밀지 않고, 부드럽게</td></tr>
+            <tr><td>10. <code>@keyframes</code></td><td>혼자 반복하는 움직임</td></tr>
+            <tr><td>11. CSS 중첩</td><td>한 부품은 한 덩어리</td></tr>
+            <tr><td>12. <code>:focus-visible</code> · <code>accent-color</code></td><td>키보드 사용자도 길을 잃지 않게</td></tr>
+        </table>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide">
+        <p class="kicker">07. :hover — 왜 필요할까</p>
+        <h2>“이걸 누를 수 있나?” 를 올린 순간 알려 준다</h2>
+        <div class="cols" style="grid-template-columns:1fr 1.4fr">
+            <pre>.order:hover {
+    background-color: #1f7f7a;
+}</pre>
+            <table>
+                <tr><th>이름</th><th>모양</th><th>뜻</th></tr>
+                <tr><td><b>가상 클래스</b></td><td><code>:hover</code> <code>:focus</code></td><td>콜론 하나 — 요소의 <b>상태</b></td></tr>
+                <tr><td>가상 요소</td><td><code>::before</code></td><td>콜론 둘 — <b>만든 조각</b></td></tr>
+            </table>
+        </div>
+        <img class="shot" src="../img/07.png" alt="" style="margin-top:28px;max-height:170px">
+        <p style="margin-top:20px"><b>주의</b> — 휴대전화에는 마우스가 없다. 꼭 필요한 정보를 hover 에만 두지 않는다.</p>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide">
+        <p class="kicker">08. transform — 왜 필요할까</p>
+        <h2>원래 자리는 그대로, <b>보이는 모습만</b> 바꾼다</h2>
+        <p><code>margin</code> · <code>width</code> 로 옮기거나 키우면 <b>주변까지 밀린다.</b> <code>transform</code> 은 안 밀린다.</p>
+        <div class="cols" style="grid-template-columns:1.3fr 1fr;align-items:start">
+            <table>
+                <tr><th>함수</th><th>하는 일</th><th>예</th></tr>
+                <tr><td><code>translate()</code></td><td>이동</td><td><code>translateY(-8px)</code></td></tr>
+                <tr><td><code>scale()</code></td><td>크기 배수</td><td><code>scale(1.05)</code></td></tr>
+                <tr><td><code>rotate()</code></td><td>회전 (음수 = 시계 반대)</td><td><code>rotate(-4deg)</code></td></tr>
+                <tr><td><code>skew()</code></td><td>기울이기</td><td><code>skewX(20deg)</code></td></tr>
+            </table>
+            <img class="shot" src="../img/08.png" alt="" style="max-height:300px;margin-top:10px">
+        </div>
+    </section>
+
+    <section class="slide">
+        <p class="kicker">08. transform — 주의</p>
+        <h2>여러 개는 <b>한 줄에 공백으로</b></h2>
+        <div class="cols">
+            <div>
+                <p class="note">두 줄로 나누면 — 아래 줄만 남는다</p>
+                <pre>.card:hover {
+    transform: translateY(-8px);
+    transform: scale(1.05);  <span class="c">/* 이것만 */</span>
+}</pre>
+            </div>
+            <div>
+                <p class="note">한 줄에 — 둘 다 된다</p>
+                <pre>.card:hover {
+    transform: translateY(-8px) scale(1.05);
+}</pre>
+            </div>
+        </div>
+        <p style="margin-top:30px">같은 속성을 두 번 쓰면 뒤가 이긴다 — 개요에서 본 <b>캐스케이드</b> 그대로다.</p>
+        <p class="note">해 보기 <code>02_고치기_한가지만되는변형.html</code></p>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide">
+        <p class="kicker">09. transition — 왜 필요할까</p>
+        <h2>툭 바뀌지 않고, <b>정한 시간 동안 이어서</b></h2>
+        <div class="cols">
+            <pre>.order {
+    background-color: #16324f;
+    transition: background-color 0.4s;
+}
+
+.order:hover {
+    background-color: #1f7f7a;
+}</pre>
+            <div>
+                <p><b>주의</b> — <code>transition</code> 을 <code>:hover</code> 안에 쓰면 <b>올릴 때만</b> 부드럽고 뗄 때는 툭 돌아온다.</p>
+                <p><b>원래 규칙에</b> 쓴다.</p>
+                <p class="note" style="margin-top:24px">직접 해 보기 <code>concepts/09-transition/start.html</code> (올릴 때와 뗄 때를 비교) · 해 보기 <code>03_고치기_뗄때만순간.html</code></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <p class="kicker">09. transition — 속도 곡선 (베지어 곡선)</p>
+        <h2>가파른 곳은 빠르고, 완만한 곳은 느리다</h2>
+        <div class="cols" style="grid-template-columns:1.15fr 1fr;align-items:center">
+            <img class="shot" src="../img/easing.png" alt="">
+            <div>
+                <ul>
+                    <li>가로 = 시간, 세로 = 얼마나 왔나</li>
+                    <li>시작점과 끝점은 고정, 가운데 <b>손잡이 두 개</b>로 모양을 잡는다<br><code>cubic-bezier(x1, y1, x2, y2)</code></li>
+                    <li><code>ease</code> (기본) = <code>cubic-bezier(0.25, 0.1, 0.25, 1)</code></li>
+                    <li>개발자 도구 Styles 의 곡선 아이콘으로 손잡이를 끌어 본다</li>
+                </ul>
+                <p class="note" style="margin-top:18px">직접 보기 <code>concepts/09-transition/easing.html</code> — 같은 1.6초, 곡선만 다르다</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+        <p class="kicker">10. @keyframes · animation — 왜 필요할까</p>
+        <h2><code>transition</code> 은 바뀔 때만, <code>animation</code> 은 <b>혼자서</b></h2>
+        <div class="cols" style="grid-template-columns:0.85fr 1.3fr">
+            <pre style="font-size:15px;line-height:1.45">@keyframes blink {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.3;
+    }
+}
+
+.badge {
+    animation: blink 1s infinite alternate;
+}</pre>
+            <table class="tight" style="font-size:17px">
+                <tr><th>속성</th><th>뜻</th></tr>
+                <tr><td><code>animation-name</code></td><td><code>@keyframes</code> 이름 — <code>blink</code></td></tr>
+                <tr><td><code>animation-duration</code></td><td>한 번 걸리는 시간 — <code>1s</code></td></tr>
+                <tr><td><code>animation-iteration-count</code></td><td>반복 횟수 — <code>3</code> · <code>infinite</code></td></tr>
+                <tr><td><code>animation-direction</code></td><td><code>alternate</code> — 갔다가 돌아오기</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="slide">
+        <p class="kicker">10. @keyframes — 직접 해 보기 <code>concepts/10-keyframes</code></p>
+        <div class="cols" style="grid-template-columns:1.1fr 1fr;align-items:center">
+            <img class="shot" src="../img/10.png" alt="">
+            <div>
+                <p>로딩 표시 · 깜빡이는 배지처럼 <b>스스로 반복</b>하는 것에 쓴다.</p>
+                <p>속도 곡선(<code>ease</code> · <code>linear</code> …)은 09 에서 본 것 그대로 쓸 수 있다.</p>
+                <p class="note" style="margin-top:20px">메뉴판에는 계속 움직이는 요소가 없어서 과제에서는 쓰지 않는다.</p>
+                <p class="note">해 보기 <code>04_미션_깜빡이는배지.html</code></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+        <p class="kicker">11. CSS 중첩 — 왜 필요할까</p>
+        <h2>앞부분 반복을 줄이고, <b>한 부품은 한 덩어리로</b></h2>
+        <div class="cols">
+            <pre style="font-size:15px;line-height:1.45">.card {
+    padding: 16px;
+
+    h3 {
+        color: var(--main-color);
+    }
+
+    &amp;:hover {
+        background-color: #f6eef2;
+    }
+
+    &amp;.sold-out {
+        opacity: 0.5;
+    }
+}</pre>
+            <div>
+                <table>
+                    <tr><th>쓴 것</th><th>뜻</th></tr>
+                    <tr><td><code>h3 { }</code></td><td><code>.card h3</code> (안쪽 후손)</td></tr>
+                    <tr><td><code>&amp;:hover { }</code></td><td><code>.card:hover</code></td></tr>
+                    <tr><td><code>&amp;.sold-out { }</code></td><td><code>.card.sold-out</code></td></tr>
+                </table>
+                <p class="note" style="margin-top:16px"><code>&amp;</code> = 바깥 선택자 자리</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <p class="kicker">11. CSS 중첩 — Sass 와 지금의 CSS</p>
+        <h2>예전엔 도구를 깔아야 했다 — 지금은 CSS 가 바로 읽는다</h2>
+        <table>
+            <tr><th>기능</th><th>Sass</th><th>지금의 CSS</th></tr>
+            <tr><td>변수</td><td><code>$main-color</code></td><td><code>--main-color</code> · <code>var()</code></td></tr>
+            <tr><td>중첩</td><td>된다</td><td>된다 (2023년부터 크롬 · 사파리 · 파이어폭스 모두)</td></tr>
+            <tr><td>설치</td><td>변환 도구 필요</td><td class="hl"><b>필요 없다</b></td></tr>
+        </table>
+        <p style="margin-top:30px"><b>주의</b> — <code>&amp; :hover</code> 처럼 <b>공백</b>을 넣으면 “안쪽 요소의 hover” 가 된다. <code>&amp;:hover</code> 는 붙여 쓴다.</p>
+        <p class="note">직접 해 보기 <code>concepts/11-nesting</code> (규칙 다섯 개 → 한 덩어리) · 해 보기 <code>05_고치기_안흐려지는품절카드.html</code></p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+        <p class="kicker">12. :focus-visible — 왜 필요할까</p>
+        <h2>Tab 키로 다니는 사람에게 “지금 여기” 를 보여 준다</h2>
+        <div class="flow">
+            <div class="box">예전 <code>:focus</code><small>마우스로 눌러도 윤곽선</small></div>
+            <div class="arrow">→</div>
+            <div class="box rose">많은 사이트가<br><code>outline: none</code><small>지워 버렸다</small></div>
+            <div class="arrow">→</div>
+            <div class="box">키보드 사용자는<br>길을 잃는다</div>
+        </div>
+        <p style="margin-top:40px"><code>:focus-visible</code> 은 키보드로 왔을 때처럼 <b>보여 줄 필요가 있을 때만</b> 고른다.</p>
+        <p class="note">윤곽선은 지우지 말고 더 잘 보이게 꾸민다.</p>
+    </section>
+
+    <section class="slide">
+        <p class="kicker">12. :focus-visible · accent-color — 직접 해 보기 <code>concepts/12-focus-visible</code></p>
+        <div class="cols">
+            <pre>a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #1f7f7a;
+    outline-offset: 2px;
+}
+
+input[type="radio"] {
+    accent-color: #1f7f7a;
+}</pre>
+            <ul>
+                <li><code>outline</code> 은 <code>border</code> 와 달리 자리를 차지하지 않는다 — 주변을 밀지 않는다</li>
+                <li>라디오 단추 · 체크 상자는 <code>color</code> 로 안 바뀐다 → <code>accent-color</code></li>
+                <li>마우스 없이 <b>Tab 만</b> 눌러 본다</li>
+            </ul>
+        </div>
+        <img class="shot" src="../img/12.png" alt="" style="margin-top:24px;max-height:190px">
+    </section>
+
+    <!-- 과제 -->
+    <section class="slide">
+        <p class="kicker">6장 과제 — <code>menu-site/css/style.css</code></p>
+        <h2><code>:hover</code> 는 고를 요소 규칙 <b>안에 중첩해서</b></h2>
+        <table class="tight">
+            <tr><th>어디</th><th>무엇</th></tr>
+            <tr><td>메뉴 막대 링크 <code>.main-nav a</code></td><td>hover 하면 밑줄</td></tr>
+            <tr><td>메뉴 한 줄 <code>.card</code></td><td>hover 하면 바탕 <code>#f6eef2</code> · <code>0.2s</code> 동안</td></tr>
+            <tr><td>품절 줄 <code>.card--sold-out</code></td><td>hover 해도 바탕 <code>transparent</code> · 기존 규칙 두 개를 안에 중첩해 옮긴다</td></tr>
+            <tr><td>배지 <code>.card__badge</code></td><td><code>rotate(-4deg)</code> — 도장처럼</td></tr>
+            <tr><td>주문 버튼 <code>.order-form button</code></td><td>hover 하면 배경 <code>--point-color</code> · <code>0.2s</code> 동안</td></tr>
+            <tr><td><code>a</code> · <code>button</code> · <code>input</code> · <code>select</code> · <code>textarea</code></td><td><code>:focus-visible</code> 일 때 <code>3px solid var(--point-color)</code> · 간격 <code>2px</code></td></tr>
+            <tr><td>라디오 단추</td><td><code>accent-color: var(--point-color)</code></td></tr>
+        </table>
+    </section>
+
+    <section class="slide">
+        <p class="kicker">6장 과제 — 막히면</p>
+        <h2>증상으로 찾기</h2>
+        <table>
+            <tr><th>이럴 때</th><th>볼 곳</th></tr>
+            <tr><td>올릴 때만 천천히 바뀐다</td><td><code>transition</code> 을 어느 규칙에 썼는지</td></tr>
+            <tr><td>품절 줄도 바탕이 바뀐다</td><td><code>.card--sold-out</code> 이 <code>.card</code> 보다 뒤에 있는지</td></tr>
+            <tr><td>hover 가 안 듣는다</td><td><code>&amp;</code> 와 <code>:hover</code> 사이에 공백이 없는지</td></tr>
+            <tr><td>마우스로 눌러도 윤곽선이 생긴다</td><td><code>:focus</code> 대신 <code>:focus-visible</code> 인지</td></tr>
+        </table>
+    </section>
+
+    <section class="slide">
+        <p class="kicker">완성 점검 표</p>
+        <h2>메뉴판을 마무리하기 전에 하나씩</h2>
+        <table class="tight">
+            <tr><th>확인할 것</th><th>확인하는 방법</th></tr>
+            <tr><td>두 페이지가 서로 이어진다</td><td>머리글 <code>메뉴</code> · <code>주문하기</code>, 소개 <code>주문하러 가기</code> 를 눌러 본다</td></tr>
+            <tr><td>폭마다 배치가 바뀐다</td><td>기기 모드 375 · 800 · 1200px</td></tr>
+            <tr><td>가로 스크롤이 없다</td><td>375px 에서 아래에 가로 스크롤 막대가 없는지</td></tr>
+            <tr><td>필수 칸을 비우면 제출되지 않는다</td><td>이름을 비우고 <code>주문하기</code></td></tr>
+            <tr><td>그림 설명이 있다</td><td>그림 경로를 잠시 틀리게 바꿔 <code>alt</code> 글이 보이는지 본 뒤 되돌린다</td></tr>
+            <tr><td>키보드로 쓸 수 있다</td><td>주문 페이지에서 Tab 만으로 이동하며 윤곽선이 보이는지</td></tr>
+            <tr><td>고른 라디오 단추가 보인다</td><td>받는 방법을 골라 동그라미 색이 바뀌는지</td></tr>
+            <tr><td>움직임이 자연스럽다</td><td>메뉴 줄 · 메뉴 링크 · 주문 버튼에 올렸다가 뗀다</td></tr>
+        </table>
+    </section>
+
+    <section class="slide cover">
+        <div>
+            <p class="kicker" style="color:#ff6000">HTML · CSS 마무리</p>
+            <h1>메뉴판 완성</h1>
+            <p>내 메뉴판에서 오늘 쓴 코드를 찾아<br>개발자 도구 Elements · Styles 로 다시 확인한다</p>
+        </div>
+        <img src="../img/menu.png" alt="">
+    </section>
+
+</body>
+</html>
