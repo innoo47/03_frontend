@@ -7,6 +7,8 @@ console.log(10 * '5');
 console.log(10 / '5');
 console.log(10 % '5');
 console.log(10 % 'JavaScript'); // NaN - 피연산자 숫자 변환 불가로 연산 수행 불가
+console.log('');
+
 
 // 2. 비교 연산자
 // 비교 연산자로 크기를 비교하기 위해 모두 숫자 타입이여야 하므로 숫자가 아닌 피연산자를 숫자 타입으로 암묵적 타입 변환한다.
@@ -19,6 +21,8 @@ console.log(`1000 > 'a' : ${ 1000 > 'a' }`);
 // 참고 : NaN 끼리 비교 연산자 사용도 불가능하므로 isNaN 함수를 이용해 확인해야 한다.
 console.log(`NaN == NaN : ${NaN == NaN}`);
 console.log(`isNaN(NaN) : ${isNaN(NaN)}`);
+console.log('');
+
 
 // 3. + 단항 연산자
 // 피연산자가 숫자 타입의 값이 아니면 숫자 타입의 값으로 암묵적 타입 변환 수행

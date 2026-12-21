@@ -12,3 +12,9 @@ const pickupTime = undefined;  // 픽업 시간을 고르지 않았다.
 //  - 쿠폰 할인: 값이 없으면 0을 쓴다.
 //  - 픽업 시간: 값이 없으면 「바로」를 쓴다.
 
+console.log(`수량(??): ${quantity ?? 1}개`);
+console.log(`수량(||): ${quantity || 1}개`);
+console.log(`요청 사항: ${request || '요청없음'}`);
+console.log(`쿠폰 할인: ${couponAmount ?? 0}원`);
+console.log(`픽업 시간: ${pickupTime ?? '바로'}`);
+

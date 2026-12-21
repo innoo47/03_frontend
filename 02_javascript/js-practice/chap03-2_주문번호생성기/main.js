@@ -6,6 +6,14 @@
 //  - 번호를 세는 변수는 함수 밖에서 읽거나 바꿀 수 없어야 한다.
 
 // TODO: createOrderNumber 함수를 작성한다.
+function createOrderNumber(prefix, start = 1001) {
+    let next = start;
+    return function() {
+        const orderNumber = `${prefix} - ${next}`;
+        next++;
+        return orderNumber;
+    };
+}
 
 
 // 아래 코드는 고치지 않는다.
