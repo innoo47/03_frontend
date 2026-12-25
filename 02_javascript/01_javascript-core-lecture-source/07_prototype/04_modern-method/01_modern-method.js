@@ -14,7 +14,8 @@ Object.setPrototypeOf(student, {});
 console.log(Object.getPrototypeOf(student));
 console.log(Object.getPrototypeOf(student) === user);
 
-// __proto__ 를 getter, setter로 직접 사용하면 키가 "__proto__" 일 때 에러가 발생하는
+// __proto__ 를 getter, setter로 직접 사용하면 키가 "__proto__" 일 때 에러 없이
+// 프로퍼티가 추가되지 않고 프로토타입이 바뀌는(원시 값이면 무시되는)
 // 의도치 않은 상황이 생길 수도 있으므로 메소드 사용을 권장한다.
 const obj = Object.create(user);
 let key = "__proto__";

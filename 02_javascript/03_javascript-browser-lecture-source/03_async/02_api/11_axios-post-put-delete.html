@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>axios로 등록·수정·삭제</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <style>
+        .error { color: crimson; }
+    </style>
+</head>
+<body>
+<h3>axios로 등록·수정·삭제 요청</h3>
+<ul id="log"></ul>
+<script>
+  /* axios로 POST·PUT·DELETE 요청 보내기 (실습 API를 켠 뒤 Live Server로 연다)
+   * 페이지를 새로 고치기 전에 실습 API를 껐다 켜야 같은 결과가 나온다. */
+  const log = document.querySelector('#log');
+
+  function print(text, isError = false) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    if (isError) li.classList.add('error');
+    log.append(li);
+  }
+
+  // axios.create : 요청마다 같은 설정(기본 주소 등)을 담은 axios 객체를 만든다.
+  // 이후 요청에는 '/menus'처럼 기본 주소 뒤의 경로만 적는다.
+  const api = axios.create({ baseURL: 'http://localhost:8080/api' });
+
+  async function run() {
+    try {
+      // 1. POST : 두 번째 인수로 객체를 넘기면 JSON 문자열로 바꾸고 Content-Type 헤더도 붙여 준다.
+      const created = await api.post('/menus', { menuName: '한라봉에이드', menuPrice: 6000, categoryCode: 9, orderableStatus: 'Y' });
+      print(`POST ${created.status}: ${created.data.menuCode}번 ${created.data.menuName} ${created.data.menuPrice.toLocaleString()}원 등록`);
+
+      // 2. PUT : 메뉴 전체를 보낸다. 지금 값을 받아 가격만 바꾼 새 객체를 만든다.
+      const { data: menu } = await api.get('/menus/1');
+      const updated = await api.put('/menus/1', { ...menu, menuPrice: 5000 });
+      print(`PUT ${updated.status}: ${updated.data.menuName} ${menu.menuPrice.toLocaleString()}원 → ${updated.data.menuPrice.toLocaleString()}원`);
+
+      // 3. DELETE : 204는 본문이 없다. axios는 오류 없이 data를 빈 문자열로 둔다.
+      const deleted = await api.delete('/menus/21');
+      print(`DELETE ${deleted.status}: 21번 메뉴 삭제, data는 ${JSON.stringify(deleted.data)}`);
+
+      // 4. 요청이 끝나면 목록을 다시 불러와 서버의 지금 상태를 확인한다.
+      const { data: menus } = await api.get('/menus');
+      print(`다시 불러온 메뉴: ${menus.length}개, 1번 가격 ${menus[0].menuPrice.toLocaleString()}원`);
+    } catch (e) {
+      print(`실패: ${e.message}`, true);
+    }
+  }
+
+  run();
+</script>
+</body>
+</html>

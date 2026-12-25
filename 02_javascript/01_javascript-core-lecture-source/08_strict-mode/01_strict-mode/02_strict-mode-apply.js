@@ -7,7 +7,7 @@ function test() {
     // 2. 함수 몸체의 선두에 추가 : 해당 함수와 중첩 함수에 strict mode 적용
     // 'use strict';
 
-    x = 10; // ReferenceError: x is not defined
+    x = 10; // 위 'use strict'를 켜면 ReferenceError: x is not defined
 
     // 코드의 선두가 아니라면 strict mode 적용 되지 않음
     'use strict';

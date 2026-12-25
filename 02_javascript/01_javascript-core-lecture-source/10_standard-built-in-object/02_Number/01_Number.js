@@ -15,4 +15,4 @@ const obj4 = new Number('number');
 console.log(obj4);              // 숫자 형변환 불가 시 NaN
 
 // new 연산자를 사용하지 않고 호출하면 Number 인스턴스가 아닌 숫자를 반환하므로
-// 명시적 타입 형변환에 활용 가능 (02_variable > 04_explicit-coercion > 02_convert-to-number)
+// 명시적 타입 형변환에 활용 가능 (1장 1-5 명시적 형변환)

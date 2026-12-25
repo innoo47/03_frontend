@@ -14,7 +14,7 @@ console.log(obj2.length);
 console.log(obj2[0]);
 
 // 단, 문자열은 원시 값이므로 변경 불가
-obj2[0] = '김';         // 에러는 발생하지 않음
+obj2[0] = '김';         // 에러 없이 무시된다 (엄격 모드나 모듈에서는 TypeError)
 console.log(obj2);
 
 // 문자열이 아닌 값을 인수로 전달했을 경우 문자열로 강제 변환된다
@@ -24,4 +24,4 @@ console.log(obj3[0]);
 console.log(obj4[0]);
 
 // new 연산자를 사용하지 않고 호출하면 String 인스턴스가 아닌 문자열을 반환하므로
-// 명시적 타입 형변환에 활용 가능 (02_variable > 04_explicit-coercion > 01_convert-to-string)
+// 명시적 타입 형변환에 활용 가능 (1장 1-5 명시적 형변환)

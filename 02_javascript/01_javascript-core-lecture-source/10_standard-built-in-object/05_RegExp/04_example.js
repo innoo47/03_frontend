@@ -11,7 +11,7 @@ console.log(/^https?:\/\//.test(url));
 // const fileName = 'test.js';
 const fileName = 'test.css';
 
-console.log(/js$/.test(fileName));
+console.log(/\.js$/.test(fileName));   // .은 아무 문자 하나라서 \.으로 점 글자를 찾는다.
 
 // 3. 숫자로만 이루어진 문자열인지 검사
 const target = '12345';

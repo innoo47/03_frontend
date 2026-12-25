@@ -4,3 +4,10 @@ const student = new Object();
 student.name = "유관순";
 student.age = 16;
 console.log(student);
+
+console.log(`==========================`);
+
+// 이게 더 많이 쓰임
+const teacher = {};
+teacher.name = `신사임당`;
+console.log(teacher);

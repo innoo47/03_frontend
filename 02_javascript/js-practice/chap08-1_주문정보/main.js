@@ -8,15 +8,18 @@ const order = {
 };
 
 // TODO 1: 객체 구조 분해로 order에서 orderNo와 total을 꺼낸다.
+const { orderNo, total } = order;
 
 // TODO 2: 중첩 구조 분해로 customer 안의 name을 customerName이라는 이름으로 꺼낸다.
+const {customer : {name: customerName}} = order;
 
 // TODO 3: 배열 구조 분해로 items의 첫 번째 메뉴는 first, 나머지 메뉴는 배열 others로 꺼낸다.
+const [first, ...others] = order.items;
 
 // TODO 4: printReceipt의 매개변수를 구조 분해로 바꾼다.
 //         name, total, memo를 받고, memo를 넘기지 않으면 '요청 사항 없음'을 쓴다.
-function printReceipt(info) {
-    console.log(`${info.name}님 ${info.total}원 (${info.memo})`);
+function printReceipt(name, total, memo = `요청 사항 없음`) {
+    console.log(`${name}님 ${total}원 (${memo})`);
 }
 
 // 아래 코드는 고치지 않는다.

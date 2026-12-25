@@ -29,7 +29,7 @@
   async function run() {
 
     // Promise를 반환하는 함수 호출 시 앞에 await 키워드를 작성한다.
-    // await 키워드는 반드시 async 함수 영역 내에서만 작성해야 하며
+    // await 키워드는 async 함수 안에서 작성하며(모듈 파일의 최상위는 예외)
     // 비동기 작업이 마치 동기 작업인 것처럼 코드를 작성할 수 있게 된다.
     try {
       let result = await increase(0);

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주문할 수 있는 메뉴</title>
+    <style>
+        body { margin: 24px; font-family: sans-serif; }
+        #menu-list li { padding: 4px 0; }
+        .error { color: crimson; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h2>주문할 수 있는 메뉴</h2>
+<label>카테고리
+    <select id="category">
+        <option value="">전체</option>
+        <option value="4">한식</option>
+        <option value="6">일식</option>
+        <option value="8">커피</option>
+        <option value="10">기타</option>
+    </select>
+</label>
+<p id="message"></p>
+<ul id="menu-list"></ul>
+</body>
+</html>

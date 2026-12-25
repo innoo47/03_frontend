@@ -7,6 +7,35 @@
 // - info()는 "열무김치라떼 4,500원" 형식의 문자열을 돌려준다.
 
 // TODO: Menu 클래스를 작성한다.
+class Menu {
+    name;
+    #price = 0;
+
+    constructor(name, price) {
+        this.name = name;
+        this.#price = price;
+    }
+
+    get name() {
+        return this.name;
+    }
+
+    get price() {
+        return this.#price;
+    }
+
+    set price(value) {
+        if(value < 0) {
+            console.log(`가격은 0 이상이어야 한다: -1000`);
+        }
+        this.#price = value;
+    }
+
+    info() {
+        return `${this.name} ${this.#price.toLocaleString('ko-KR')}원`;
+    }
+
+}
 
 
 // 아래 코드는 고치지 않는다.

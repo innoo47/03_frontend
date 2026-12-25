@@ -5,14 +5,14 @@ const student = {
   name: "유관순",
   age: 16,
   getInfo: function () {
-    return `${this.name}(은)는 ${this.age}세 입니다.`;
+    return `${this.name}(은)는 ${this.age}세입니다.`;
   },
 };
 const student2 = {
   name: "홍길동",
   age: 20,
   getInfo: function () {
-    return `${this.name}(은)는 ${this.age}세 입니다.`;
+    return `${this.name}(은)는 ${this.age}세입니다.`;
   },
 };
 
@@ -21,7 +21,7 @@ function Student(name, age) {
   this.name = name;
   this.age = age;
   this.getInfo = function () {
-    return `${this.name}(은)는 ${this.age}세 입니다.`;
+    return `${this.name}(은)는 ${this.age}세입니다.`;
   };
 }
 // 인스턴스의 생성

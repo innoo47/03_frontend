@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
 </head>
 <body>
+<p id="result">불러오는 중...</p>
 <script>
   /* axios 라이브러리는 데이터 변환 처리를 내부적으로 수행하기 때문에 fetch를 사용하는 것보다
-  * 간편하게 사용할 수 있다. */
-  axios.get('https://jsonplaceholder.typicode.com/users')
+  * 간편하게 사용할 수 있다. (실습 API를 켠 뒤 Live Server로 연다) */
+  axios.get('http://localhost:8080/api/menus')
   .then(response => {
     console.log(response);
     console.log(response.data);
+    document.querySelector('#result').textContent =
+      `status ${response.status}, 메뉴 ${response.data.length}개, 첫 메뉴 ${response.data[0].menuName}`;
   });
 </script>
 
