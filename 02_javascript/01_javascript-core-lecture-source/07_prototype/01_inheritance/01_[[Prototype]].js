@@ -18,6 +18,8 @@ console.log(student.passion);
 console.log(student.activate);
 student.login();
 
+console.log(`================================`);
+
 // 프로토타입 체인
 const greedyStudent = {
     class : 2,

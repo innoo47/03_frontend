@@ -9,11 +9,11 @@ const student = {
     }
 };
 
-console.log(typeof student);
+console.log(typeof student);    // object
 console.log(student);
 
 // 프로퍼티를 정의하지 않은 빈 객체 생성
-const student2 = {};
+const student2 = {};        // 빈 객체를 생성한다
 console.log(typeof student2);
 console.log(student2);
 

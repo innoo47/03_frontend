@@ -11,6 +11,7 @@ const scores = [70, 90, 80];
 const sortedScores = scores.toSorted((a, b) => b - a);
 console.log(scores);
 console.log(sortedScores);
+console.log(scores === sortedScores);
 
 // map 도 새 배열을 돌려주므로 원본은 그대로이다.
 const doubled = scores.map(score => score * 2);

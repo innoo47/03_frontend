@@ -7,10 +7,9 @@ console.log(new Date(now));
 
 // Date.parse : 1970년 1월 1일 00:00:00(UTC)을 기점으로 인수로 전달된 지정 시간(new Date(dateString)의 인수와 동일한 형식)까지의 
 // 밀리초를 숫자로 반환한다
-console.log(Date.parse('Jan 1, 1970 09:00:00')); 
-console.log(Date.parse('Jan 1, 1970 09:00:00 UTC')); 
-console.log(Date.parse('1970/01/01/09:00:00')); 
-console.log(Date.parse('1970/01/01/09:00:00 UTC'));
+// 문자열은 ISO 형식(연-월-일T시:분:초)으로 쓴다. 다른 형식은 실행 환경마다 다르게 읽을 수 있다.
+console.log(Date.parse('1970-01-01T09:00:00'));     // 시간대를 적지 않으면 실행하는 컴퓨터의 시간대(한국: KST)로 읽는다
+console.log(Date.parse('1970-01-01T09:00:00Z'));    // 끝의 Z는 UTC라는 뜻이다
 
 // Date.UTC : 1970년 1월 1일 00:00:00(UTC)을 기점으로 인수로 전달 된 지정 시간까지의 밀리초를 숫자로 반환한다
 // new Date(year, month[, day, hour, minute, second, millisecond])와 같은 형식의 인수를 사용한다

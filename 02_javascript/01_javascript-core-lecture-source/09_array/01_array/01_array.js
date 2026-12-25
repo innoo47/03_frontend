@@ -34,6 +34,7 @@ for(let i = 0; i < arr.length; i++) {
 
 // 배열은 별도의 타입이 존재하지 않으며 객체 타입이다.
 console.log(typeof arr);
+console.log(Array.isArray(arr));
 
 
 

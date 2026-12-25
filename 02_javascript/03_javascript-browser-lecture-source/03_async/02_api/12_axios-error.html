@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>axios 오류 처리</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <style>
+        .error { color: crimson; }
+    </style>
+</head>
+<body>
+<h3>오류 응답과 네트워크 오류</h3>
+<ul id="log"></ul>
+<script>
+  /* fetch와 axios의 오류 처리 비교 (실습 API를 켠 뒤 Live Server로 연다)
+   * 실습 API를 끈 뒤 새로 고치면 네트워크 오류가 나온다. */
+  const API = 'http://localhost:8080';
+  const api = axios.create({ baseURL: `${API}/api` });
+  const log = document.querySelector('#log');
+
+  function print(text, isError = false) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    if (isError) li.classList.add('error');
+    log.append(li);
+  }
+
+  // axios 오류에서 화면에 보여 줄 문장을 고른다.
+  function describe(error) {
+    if (error.response) {
+      // 서버가 오류 상태 코드로 응답했다. 서버가 보낸 본문은 error.response.data에 있다.
+      return `${error.response.status} ${error.response.data.message}`;
+    }
+    if (error.request) {
+      // 요청은 보냈지만 응답을 받지 못했다. (서버가 꺼짐, 인터넷 끊김)
+      return `서버에 연결할 수 없습니다. (${error.code})`;
+    }
+    return error.message;   // 요청을 만들기 전에 생긴 오류
+  }
+
+  async function run() {
+    // 1. fetch는 404 응답에서도 Promise가 성공한다.
+    try {
+      const response = await fetch(`${API}/api/menus/99`);
+      print(`fetch: then으로 옴, status ${response.status}, ok ${response.ok}`);
+    } catch (e) {
+      print(`fetch: catch로 옴, ${e.name}: ${e.message}`, true);
+    }
+
+    // 2. axios는 상태 코드가 200~299가 아니면 Promise가 실패한다.
+    try {
+      await api.get('/menus/99');
+      print('axios: then으로 옴');
+    } catch (e) {
+      print(`axios: catch로 옴, ${e.message}`, true);
+      print(`axios 조회 실패: ${describe(e)}`, true);
+    }
+
+    // 3. 값이 틀린 등록 요청은 400이다.
+    try {
+      await api.post('/menus', { menuName: '유자차', menuPrice: -500, categoryCode: 10, orderableStatus: 'Y' });
+      print('axios 등록 성공');
+    } catch (e) {
+      print(`axios 등록 실패: ${describe(e)}`, true);
+    }
+  }
+
+  run();
+</script>
+</body>
+</html>

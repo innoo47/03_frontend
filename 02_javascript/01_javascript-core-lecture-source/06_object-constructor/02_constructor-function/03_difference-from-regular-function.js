@@ -4,7 +4,7 @@ function Student(name, age) {
     this.name = name;
     this.age = age;
     this.getInfo = function() {
-        return `${this.name}(은)는 ${this.age}세 입니다.`;
+        return `${this.name}(은)는 ${this.age}세입니다.`;
     }
 }
 // 일반 함수와 생성자 함수의 형식적인 차이는 없다. (첫 문자를 대문자로 기술해서 구별하려 노력한다.)

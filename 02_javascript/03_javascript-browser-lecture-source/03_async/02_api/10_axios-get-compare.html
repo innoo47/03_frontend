@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>fetch와 axios로 조회하기</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+</head>
+<body>
+<h3>fetch로 받은 한식 메뉴</h3>
+<ul id="fetch-list"></ul>
+<h3>axios로 받은 한식 메뉴</h3>
+<ul id="axios-list"></ul>
+<script>
+  /* 같은 조회를 fetch와 axios로 나란히 쓰기 (실습 API를 켠 뒤 Live Server로 연다) */
+  const API = 'http://localhost:8080';
+
+  function render(list, menus) {
+    list.replaceChildren(...menus.map(menu => {
+      const li = document.createElement('li');
+      li.textContent = `${menu.menuName} ${menu.menuPrice.toLocaleString()}원`;
+      return li;
+    }));
+  }
+
+  // fetch : 쿼리 문자열을 직접 만들고, 성공 여부를 확인하고, 본문을 JSON으로 읽는다.
+  async function loadWithFetch(conditions) {
+    const query = new URLSearchParams(conditions);
+    const response = await fetch(`${API}/api/menus?${query}`);
+    if (!response.ok) throw new Error(`메뉴를 불러오지 못했습니다. (${response.status})`);
+    return response.json();
+  }
+
+  // axios : params로 조건을 넘기면 쿼리 문자열을 만들어 준다.
+  // 오류 응답이면 알아서 실패하고, 본문은 이미 객체로 바뀌어 response.data에 들어 있다.
+  async function loadWithAxios(conditions) {
+    const response = await axios.get(`${API}/api/menus`, { params: conditions });
+    return response.data;
+  }
+
+  const conditions = { categoryCode: 4 };
+  loadWithFetch(conditions)
+    .then(menus => render(document.querySelector('#fetch-list'), menus))
+    .catch(e => console.log(e.message));
+  loadWithAxios(conditions)
+    .then(menus => render(document.querySelector('#axios-list'), menus))
+    .catch(e => console.log(e.message));
+</script>
+</body>
+</html>

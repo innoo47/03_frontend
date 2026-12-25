@@ -10,7 +10,8 @@ const theater =  {
         this.titles.forEach(title => console.log(`${this.store} : ${title}`));
         // 일반 함수
         this.titles.forEach(function(title) {
-            // console.log(this); -> 일반 함수의 this는 전역 객체를 가리킨다.
+            // console.log(this); -> 객체 없이 호출된 일반 함수의 this는 전역 객체를 가리킨다.
+            // (엄격 모드나 모듈에서는 this가 undefined라 아래 줄에서 TypeError가 난다.)
             console.log(`${this.store} : ${title}`);
         });
     }
