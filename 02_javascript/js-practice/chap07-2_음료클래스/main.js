@@ -18,6 +18,30 @@ class Menu {
 // - sizeUp()은 size가 'R'이면 'L'로 바꾸고 가격에 SIZE_UP_PRICE를 더한다. 이미 'L'이면 아무것도 하지 않는다.
 // - 정적 메서드 compareByPrice(a, b)는 sort에 넘기는 비교 함수이다. 가격이 낮은 음료가 앞에 온다.
 
+class Drink extends Menu {
+    constructor(name, price, size) {
+        super(name, price);
+        this.size = size;
+    }
+
+    static SIZE_UP_PRICE = 500;
+
+    info() {
+        return `${super.info()} (${this.size})`;
+    }
+
+    sizeUp() {
+        if(this.size === 'R') {
+            this.size = 'L';
+            this.price += Drink.SIZE_UP_PRICE;
+        }
+    }
+
+    static compareByPrice(a, b) {
+        return a.price - b.price;
+    }
+}
+
 
 // 아래 코드는 고치지 않는다.
 const drinks = [

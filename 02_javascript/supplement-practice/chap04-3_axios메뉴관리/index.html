@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>axios로 메뉴 관리</title>
+    <style>
+        body { margin: 24px; font-family: sans-serif; }
+        #panel { border: none; padding: 0; margin: 0; }
+        #message { min-height: 24px; padding: 8px 12px; border-radius: 8px; background: #f1f3f4; }
+        #message.error { color: #b3261e; background: #fce8e6; }
+        #menu-list li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+        #menu-list .name { width: 220px; }
+        #menu-list .price { width: 90px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <script src="main.js" defer></script>
+</head>
+<body>
+<h2>메뉴 관리</h2>
+<!-- fieldset을 disabled로 만들면 안의 선택 목록과 버튼을 한꺼번에 누를 수 없게 된다. -->
+<fieldset id="panel">
+    <label>카테고리
+        <select id="category">
+            <option value="">전체</option>
+            <option value="4">한식</option>
+            <option value="6">일식</option>
+            <option value="8">커피</option>
+            <option value="10">기타</option>
+        </select>
+    </label>
+    <p id="message"></p>
+    <ul id="menu-list"></ul>
+</fieldset>
+</body>
+</html>
