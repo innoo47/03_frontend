@@ -8,8 +8,8 @@
 // 모두 통과하면 폼 값을 모아 #result에 「hong01님, 가입 신청을 받았습니다. (취미 2개)」처럼 쓴다.
 // 입력 칸의 글자를 고치면(input 이벤트) 그 칸의 메시지를 비우고 invalid를 뺀다.
 
-const $form = document.querySelector('form');
-const $result = document.querySelector('#result');
+const $form = document.querySelector("form");
+const $result = document.querySelector("#result");
 
 // TODO: 입력 칸 하나의 검사 결과를 화면에 쓰는 함수를 작성한다. (메시지가 빈 글자이면 통과)
 

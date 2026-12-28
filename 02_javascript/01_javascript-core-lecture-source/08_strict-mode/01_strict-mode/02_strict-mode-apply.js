@@ -4,13 +4,13 @@
 // 'use strict';
 
 function test() {
-    // 2. 함수 몸체의 선두에 추가 : 해당 함수와 중첩 함수에 strict mode 적용
-    // 'use strict';
+  // 2. 함수 몸체의 선두에 추가 : 해당 함수와 중첩 함수에 strict mode 적용
+  // 'use strict';
 
-    x = 10; // 위 'use strict'를 켜면 ReferenceError: x is not defined
+  x = 10; // 위 'use strict'를 켜면 ReferenceError: x is not defined
 
-    // 코드의 선두가 아니라면 strict mode 적용 되지 않음
-    'use strict';
+  // 코드의 선두가 아니라면 strict mode 적용 되지 않음
+  // 'use strict';
 }
 
 test();
@@ -31,8 +31,7 @@ console.log(x);
 
 // 서드파티 라이브러리가 non strict mode인 경우 즉시 실행 함수로 스크립트 전체를 감싸서
 // 스코프를 구분하고 즉시 실행 함수의 선두에 strict mode를 적용한다.
-(function(){
-    'use strict';
-
-    // 코드 작성
+(function () {
+  // 'use strict';
+  // 코드 작성
 })();
