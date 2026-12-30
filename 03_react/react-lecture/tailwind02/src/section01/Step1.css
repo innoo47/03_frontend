@@ -1,0 +1,18 @@
+/* 2-1 1단계: 이전 방식. 기본 규칙과 미디어 쿼리 규칙이 두 곳으로 나뉜다. */
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .menu-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

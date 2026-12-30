@@ -1,0 +1,15 @@
+.menu-detail {
+  width: 280px;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.guide,
+.loading {
+  color: #777;
+}
+
+.error {
+  color: crimson;
+}

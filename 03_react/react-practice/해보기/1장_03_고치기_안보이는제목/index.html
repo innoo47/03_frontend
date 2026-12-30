@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>안 보이는 제목</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script>
+      const title = React.createElement('h1', '오늘의 메뉴');
+      const text = React.createElement('p', null, '오늘의 추천 메뉴는 열무김치라떼이다.');
+      const page = React.createElement('section', null, title, text);
+
+      ReactDOM.createRoot(document.getElementById('root')).render(page);
+    </script>
+  </body>
+</html>

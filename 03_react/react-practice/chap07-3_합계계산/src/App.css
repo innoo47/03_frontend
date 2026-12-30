@@ -1,0 +1,19 @@
+.page {
+  width: 480px;
+}
+
+table {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.total,
+.average {
+  font-weight: bold;
+}

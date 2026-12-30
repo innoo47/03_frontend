@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* 가게의 대표 색(초록)을 테마에 더한다. */
+@theme {
+  --brand-500: #2f9e44;
+  --color-brand-700: #2b8a3e;
+}

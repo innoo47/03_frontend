@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* 이 프로젝트에서 쓸 색을 테마에 더한다. bg-brand-500, text-brand-700처럼 쓸 수 있다. */
+@theme {
+  --color-brand-50: #fff7ed;
+  --color-brand-500: #e8590c;
+  --color-brand-700: #a63d06;
+}

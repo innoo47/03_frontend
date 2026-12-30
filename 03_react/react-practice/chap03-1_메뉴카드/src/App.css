@@ -1,0 +1,15 @@
+.menu-list {
+  display: flex;
+  gap: 12px;
+}
+
+.menu-card {
+  width: 160px;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.price {
+  font-weight: bold;
+}

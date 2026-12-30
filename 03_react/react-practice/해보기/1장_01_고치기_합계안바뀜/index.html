@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>합계가 안 바뀌는 주문</title>
+  </head>
+  <body>
+    <h1>열무김치라떼</h1>
+    <p>가격: 4,500원</p>
+    <p>
+      <button id="minus">−</button>
+      <span id="qty">1</span>
+      <button id="plus">+</button>
+    </p>
+    <p id="total">합계 4,500원</p>
+    <p id="cart">장바구니에 1잔이 담겼다.</p>
+
+    <script>
+      const price = 4500;
+      let qty = 1;
+
+      const qtyEl = document.querySelector('#qty');
+      const totalEl = document.querySelector('#total');
+      const cartEl = document.querySelector('#cart');
+
+      document.querySelector('#plus').addEventListener('click', () => {
+        qty = qty + 1;
+        qtyEl.textContent = qty;
+        totalEl.textContent = `합계 ${(price * qty).toLocaleString()}원`;
+        cartEl.textContent = `장바구니에 ${qty}잔이 담겼다.`;
+      });
+
+      document.querySelector('#minus').addEventListener('click', () => {
+        if (qty === 1) return;
+        qty = qty - 1;
+        qtyEl.textContent = qty;
+        cartEl.textContent = `장바구니에 ${qty}잔이 담겼다.`;
+      });
+    </script>
+  </body>
+</html>

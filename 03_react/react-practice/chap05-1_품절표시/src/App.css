@@ -1,0 +1,17 @@
+.menu-list li {
+  padding: 4px 0;
+}
+
+.sold-out {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #c0392b;
+  color: white;
+  font-size: 12px;
+}
