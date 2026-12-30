@@ -30,7 +30,7 @@ function App() {
       ></input>
       <br />
       <p className="notice">요청 사항은 50자까지 적을 수 있다.</p>
-      <button onClick={handleSend()}>요청 보내기</button>
+      <button onClick={handleSend}>요청 보내기</button>
       <p>{isOpen ? "지금 주문할 수 있다" : "영업 시간이 아니다"}</p>
       {/* 2. HTML 주석을 JSX 주석으로 바꿔 옮긴다. */}
       {/* 3. 안내 문단을 옮긴다. */}
