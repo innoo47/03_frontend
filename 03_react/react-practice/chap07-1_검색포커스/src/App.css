@@ -1,0 +1,13 @@
+.page {
+  width: 320px;
+}
+
+input {
+  margin: 4px 4px 4px 0;
+  padding: 4px;
+}
+
+/* 포커스를 받은 입력 칸은 노란 배경으로 보인다. */
+input:focus {
+  background-color: #fff3bf;
+}

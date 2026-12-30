@@ -1,0 +1,16 @@
+.stopwatch {
+  width: 260px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.time {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.stopwatch button {
+  margin-right: 6px;
+}

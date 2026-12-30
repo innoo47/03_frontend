@@ -1,0 +1,22 @@
+.order {
+  display: flex;
+  gap: 16px;
+}
+
+.quantity-control,
+.summary {
+  width: 200px;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.quantity-control div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary .total {
+  font-weight: bold;
+}

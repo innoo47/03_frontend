@@ -1,0 +1,19 @@
+.page {
+  width: 360px;
+}
+
+select {
+  padding: 4px;
+}
+
+.menus li {
+  padding: 2px 0;
+}
+
+.loading {
+  color: #666;
+}
+
+.error {
+  color: #c0392b;
+}

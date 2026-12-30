@@ -1,0 +1,12 @@
+.card {
+  padding: 16px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1864ab;
+}

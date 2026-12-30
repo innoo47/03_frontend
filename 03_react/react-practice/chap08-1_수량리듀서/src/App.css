@@ -1,0 +1,21 @@
+.counter {
+  width: 300px;
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.amount {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.counter button {
+  min-width: 48px;
+  margin-right: 6px;
+}
+
+.notice {
+  color: #666;
+  font-size: 14px;
+}

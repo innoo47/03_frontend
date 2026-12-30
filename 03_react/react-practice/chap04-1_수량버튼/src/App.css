@@ -1,0 +1,28 @@
+.order-card {
+  width: 260px;
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity-box button {
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+}
+
+.quantity {
+  min-width: 24px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.total {
+  font-weight: bold;
+}

@@ -1,0 +1,18 @@
+.menu-list {
+  columns: 3;
+}
+
+.detail {
+  width: 320px;
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.detail-links a {
+  margin-right: 16px;
+}
+
+.error {
+  color: #c0392b;
+}

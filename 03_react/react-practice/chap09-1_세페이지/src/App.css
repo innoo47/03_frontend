@@ -1,0 +1,16 @@
+nav {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+nav a {
+  margin-right: 16px;
+  color: #333;
+  text-decoration: none;
+}
+
+/* NavLink가 지금 페이지의 링크에 붙이는 클래스 */
+nav a.active {
+  color: #e8590c;
+  font-weight: bold;
+}

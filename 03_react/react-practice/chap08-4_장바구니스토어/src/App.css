@@ -1,0 +1,21 @@
+.page {
+  width: 360px;
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.count {
+  font-weight: bold;
+}
+
+.page button {
+  margin: 0 6px 6px 0;
+}

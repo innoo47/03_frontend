@@ -1,0 +1,17 @@
+.category-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.category-buttons button {
+  padding: 6px 16px;
+  border: 1px solid #0e8a9a;
+  border-radius: 16px;
+  background-color: white;
+  color: #0e8a9a;
+}
+
+.category-buttons button.active {
+  background-color: #0e8a9a;
+  color: white;
+}

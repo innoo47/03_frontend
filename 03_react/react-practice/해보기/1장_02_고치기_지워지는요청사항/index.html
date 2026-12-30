@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>지워지는 요청 사항</title>
+  </head>
+  <body>
+    <h1>열무김치라떼</h1>
+    <div id="order"></div>
+
+    <script>
+      let qty = 1;
+      const orderEl = document.querySelector('#order');
+
+      function render() {
+        orderEl.innerHTML = `
+          <p>수량: <span id="qty">${qty}</span> <button id="plus">+</button></p>
+          <p><input id="memo" placeholder="요청 사항" /></p>
+        `;
+        document.querySelector('#plus').addEventListener('click', () => {
+          qty = qty + 1;
+          render();
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>

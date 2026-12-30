@@ -1,0 +1,13 @@
+.menu-form p {
+  margin: 8px 0;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.badge {
+  margin-left: 8px;
+  color: #c0392b;
+  font-size: 12px;
+}
