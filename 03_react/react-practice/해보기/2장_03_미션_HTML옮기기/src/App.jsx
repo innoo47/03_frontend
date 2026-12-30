@@ -21,6 +21,7 @@ function App() {
     <div>
       {/* 1. 위 HTML의 h1과 label, input, br을 JSX 규칙에 맞게 옮긴다. */}
       <h1>주문 요청</h1>
+      {/* 요청 사항은 50자까지 받는다 */}
       <label htmlFor="memo">요청 사항</label>
       <input
         id="memo"
