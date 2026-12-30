@@ -21,6 +21,7 @@ function App() {
     <div>
       {/* 1. 위 HTML의 h1과 label, input, br을 JSX 규칙에 맞게 옮긴다. */}
       <h1>주문 요청</h1>
+      {/* 요청 사항은 50자까지 받는다 */}
       <label htmlFor="memo">요청 사항</label>
       <input
         id="memo"
@@ -30,7 +31,7 @@ function App() {
       ></input>
       <br />
       <p className="notice">요청 사항은 50자까지 적을 수 있다.</p>
-      <button onClick={handleSend()}>요청 보내기</button>
+      <button onClick={handleSend}>요청 보내기</button>
       <p>{isOpen ? "지금 주문할 수 있다" : "영업 시간이 아니다"}</p>
       {/* 2. HTML 주석을 JSX 주석으로 바꿔 옮긴다. */}
       {/* 3. 안내 문단을 옮긴다. */}
