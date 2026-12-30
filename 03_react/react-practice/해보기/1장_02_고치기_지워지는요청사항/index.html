@@ -11,20 +11,20 @@
 
     <script>
       let qty = 1;
-      const orderEl = document.querySelector('#order');
+      let order;
+      const orderEl = document.querySelector("#order");
 
-      function render() {
-        orderEl.innerHTML = `
+      orderEl.innerHTML = `
           <p>수량: <span id="qty">${qty}</span> <button id="plus">+</button></p>
           <p><input id="memo" placeholder="요청 사항" /></p>
         `;
-        document.querySelector('#plus').addEventListener('click', () => {
-          qty = qty + 1;
-          render();
-        });
-      }
 
-      render();
+      const qtyEl = document.querySelector("#qty");
+
+      document.querySelector("#plus").addEventListener("click", () => {
+        qty = qty + 1;
+        qtyEl.textContent = qty;
+      });
     </script>
   </body>
 </html>

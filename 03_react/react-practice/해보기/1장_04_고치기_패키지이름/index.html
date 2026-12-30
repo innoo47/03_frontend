@@ -10,10 +10,11 @@
     <button id="show">오늘 날짜 보기</button>
     <p id="today"></p>
 
-    <script src="https://unpkg.com/day.js@1/dayjs.min.js"></script>
+    <script src="https://unpkg.com/dayjs@1/dayjs.min.js"></script>
     <script>
-      document.querySelector('#show').addEventListener('click', () => {
-        document.querySelector('#today').textContent = `오늘 날짜: ${dayjs().format('YYYY-MM-DD')}`;
+      document.querySelector("#show").addEventListener("click", () => {
+        document.querySelector("#today").textContent =
+          `오늘 날짜: ${dayjs().format("YYYY-MM-DD")}`;
       });
     </script>
   </body>

@@ -20,22 +20,25 @@
       const price = 4500;
       let qty = 1;
 
-      const qtyEl = document.querySelector('#qty');
-      const totalEl = document.querySelector('#total');
-      const cartEl = document.querySelector('#cart');
+      const qtyEl = document.querySelector("#qty");
+      const totalEl = document.querySelector("#total");
+      const cartEl = document.querySelector("#cart");
 
-      document.querySelector('#plus').addEventListener('click', () => {
-        qty = qty + 1;
+      function render() {
         qtyEl.textContent = qty;
         totalEl.textContent = `합계 ${(price * qty).toLocaleString()}원`;
         cartEl.textContent = `장바구니에 ${qty}잔이 담겼다.`;
+      }
+
+      document.querySelector("#plus").addEventListener("click", () => {
+        qty = qty + 1;
+        render();
       });
 
-      document.querySelector('#minus').addEventListener('click', () => {
+      document.querySelector("#minus").addEventListener("click", () => {
         if (qty === 1) return;
         qty = qty - 1;
-        qtyEl.textContent = qty;
-        cartEl.textContent = `장바구니에 ${qty}잔이 담겼다.`;
+        render();
       });
     </script>
   </body>

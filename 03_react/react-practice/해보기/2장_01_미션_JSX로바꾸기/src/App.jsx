@@ -1,14 +1,13 @@
-import { createElement } from 'react';
-
 function App() {
-  const menuName = '열무김치라떼';
+  const menuName = "열무김치라떼";
 
   // 1. 아래 createElement 코드를 같은 모양의 JSX로 바꾼다.
-  const card = createElement(
-    'div',
-    { className: 'menu-card' },
-    createElement('h2', null, menuName),
-    createElement('p', { className: 'desc' }, '시원한 열무김치와 우유를 섞었다.'),
+  const card = (
+    <div className="menu-card">
+      <h2>{menuName}</h2>
+      <p className="desc">시원한 열무김치와 우유를 섞었다</p>
+      <p className="price">가격: 4,500원</p>
+    </div>
   );
 
   // 2. JSX로 바꾼 카드의 설명 문단 아래에 「가격: 4,500원」 문단(className은 price)을 넣는다.
