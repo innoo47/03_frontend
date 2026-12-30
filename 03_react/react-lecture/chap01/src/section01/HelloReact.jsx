@@ -1,7 +1,7 @@
 // 컴포넌트는 화면 조각(JSX)을 돌려주는 함수다.
 // 이 파일을 고치고 저장하면 개발 서버가 바뀐 부분만 브라우저에 다시 보낸다.
 function HelloReact() {
-  const course = 'React';
+  const course = "오늘의 메뉴";
 
   return (
     <div>
